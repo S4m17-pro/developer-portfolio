@@ -50,7 +50,7 @@ export function Header() {
       <div className="header-inner section-wrap">
         <a href="#home" className="brand" aria-label={t('brandAria')}>
           <span className="brand-mark" aria-hidden="true">{site.brandMark}</span>
-          <span>{site.brand.split('/')[0]}<span className="brand-muted">/dev</span></span>
+          <span>{site.brand.split('/')[0]}<span className="brand-muted">{site.brandSuffix}</span></span>
         </a>
 
         <nav className="desktop-nav" aria-label={t('navLabel')}>

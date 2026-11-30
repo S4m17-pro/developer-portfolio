@@ -30,7 +30,7 @@ export function Contact() {
 
         <div className="contact-details">
           <p className="mono find-me">{t('findMe')}</p>
-          <a className="contact-link" href={site.github} target="_blank" rel="noreferrer noopener">GitHub <ArrowUpRight size={14} aria-hidden="true" /></a>
+          <a className="contact-link" href={site.github} target="_blank" rel="noreferrer noopener">{t('githubLabel')} <ArrowUpRight size={14} aria-hidden="true" /></a>
           {items.map((item) => {
             const Icon = item.icon
             return item.href ? (

@@ -24,12 +24,94 @@ npm run preview
 
 ## Dónde editar el contenido
 
-- `src/data/site.ts`: nombre visible, rol, enlace de GitHub, disponibilidad, contacto, nombre de Cloudinary y grupos de tecnologías.
-- `src/data/projects.ts`: todos los proyectos, con resumen, alcance, etiquetas, enlaces y medios en ambos idiomas.
-- `src/i18n/translations.ts`: todo el texto de la interfaz, títulos y metadatos.
-- `src/components/`: componentes de la interfaz. El contenido no vive dentro de los componentes.
+Todo el contenido editable vive en un solo archivo: `src/content/content.json`.
+
+- `site`: nombre visible, rol, GitHub, disponibilidad, contacto, Cloudinary y tecnologías.
+- `projects`: los 10 proyectos, con resumen, alcance, etiquetas, enlaces y medios en ambos idiomas.
+- `translations`: textos de la interfaz, títulos y metadatos SEO en español e inglés.
+
+Los módulos `src/data/site.ts`, `src/data/projects.ts` y `src/i18n/translations.ts` solo reexportan ese JSON. Los componentes de `src/components/` no contienen contenido editorial.
 
 Los campos de contacto (correo, LinkedIn, CV y ubicación) están vacíos a propósito. El indicador de disponibilidad es `null` y no se muestra hasta que lo configures. No se publica información personal sin confirmación.
+
+## Panel de edición
+
+El editor está oculto y solo se monta con `?admin=1`:
+
+`https://S4m17-pro.github.io/developer-portfolio/?admin=1`
+
+Guarda directamente un commit en `main` modificando `src/content/content.json`. No usa PAT: la sesión se crea con OAuth de una GitHub App y el token se guarda solo en una cookie `HttpOnly` firmada.
+
+### 1. Crear la GitHub App
+
+1. Crea una GitHub App en la cuenta/organización con permiso **Contents: read and write**.
+2. Instálala solo en `S4m17-pro/developer-portfolio`.
+3. En **Homepage URL**, usa `https://S4m17-pro.github.io/developer-portfolio/`.
+4. En **Callback URL**, añade:
+   - `https://<tu-worker>.workers.dev/callback` para producción.
+   - `http://localhost:8787/callback` para desarrollo local.
+5. Copia el **Client ID** y genera un **Client secret**.
+
+### 2. Configurar el Worker
+
+Los valores públicos ya están en `worker/wrangler.toml` (`OWNER`, `REPO`, `BRANCH`, `CONTENT_PATH`, `ALLOWED_ORIGIN` y `PORTFOLIO_URL`). Ajusta `ALLOWED_ORIGIN` y `PORTFOLIO_URL` si usas otro dominio.
+
+Configura los secretos, sin escribirlos en archivos:
+
+```bash
+npx wrangler secret put GITHUB_APP_CLIENT_ID --config worker/wrangler.toml
+npx wrangler secret put GITHUB_APP_CLIENT_SECRET --config worker/wrangler.toml
+npx wrangler secret put SESSION_SECRET --config worker/wrangler.toml
+npx wrangler secret put ADMIN_GITHUB_LOGIN --config worker/wrangler.toml
+```
+
+`ADMIN_GITHUB_LOGIN` debe ser el login exacto de la única cuenta autorizada.
+
+Despliega el Worker:
+
+```bash
+npm run deploy:worker
+```
+
+Para probarlo en local:
+
+```bash
+npm run dev:worker
+```
+
+En local, crea `.env.local` con la URL del Worker (esta URL no es un secreto):
+
+```text
+VITE_ADMIN_WORKER_URL=http://localhost:8787
+```
+
+En producción, crea la variable de repositorio `VITE_ADMIN_WORKER_URL` con la URL pública del Worker. El workflow `deploy.yml` la inyecta durante `npm run build`.
+
+### 3. Usar el editor
+
+1. Abre la URL con `?admin=1`.
+2. Pulsa **Entrar con GitHub** y autoriza la GitHub App.
+3. Edita el JSON de `Todo`, `Perfil`, `Proyectos` o `Textos`.
+4. Pulsa **Aplicar sección** y después **Guardar en GitHub**.
+5. El Worker valida la estructura, obtiene el SHA actual y crea el commit. GitHub Pages se actualizará en el siguiente despliegue.
+
+El endpoint `/api/session` comprueba la sesión, `/api/config` lee el JSON desde GitHub y `/api/save` valida y publica el cambio.
+
+## GitHub MCP en opencode
+
+La configuración global quedó en `C:\Users\leons\.config\opencode\opencode.jsonc` con el endpoint remoto read-only `https://api.githubcopilot.com/mcp/readonly`. GitHub no admite Dynamic Client Registration para ese servidor, así que necesitas una OAuth App pre-registrada.
+
+1. Crea una OAuth App con callback `http://127.0.0.1:19876/callback`.
+2. Exporta `GITHUB_MCP_CLIENT_ID` y `GITHUB_MCP_CLIENT_SECRET` en la sesión antes de abrir opencode.
+3. Reinicia opencode; la configuración no se recarga en caliente.
+4. Ejecuta:
+
+```bash
+opencode mcp auth github
+opencode mcp list
+```
+
+No pegues PATs en el chat ni en archivos de configuración.
 
 ## Datos verificados y pendientes
 
@@ -48,7 +130,7 @@ El sitio es estático: **solo usa URL públicas de entrega**. No hay subida desd
 
 1. Sube tus capturas y tu video a Cloudinary desde la consola web o desde un backend seguro.
 2. Copia la URL pública de entrega, por ejemplo `https://res.cloudinary.com/<cloud>/image/upload/v123/portfolio/unifind-home.png`, o copia solo el `public_id` (`portfolio/unifind-home`).
-3. Abre `src/data/projects.ts` y, en el proyecto correspondiente, cambia `media.kind` a `'image'` o `'video'` y pega la URL en `media.src`. Para el video, pega una imagen de portada en `media.poster`. Si prefieres usar `public_id`, define `site.cloudinary.cloudName` en `src/data/site.ts`.
+3. Edita `src/content/content.json` (o usa el panel con `?admin=1`) y, en el proyecto correspondiente, cambia `media.kind` a `'image'` o `'video'` y pega la URL en `media.src`. Para el video, pega una imagen de portada en `media.poster`. Si prefieres usar `public_id`, define `site.cloudinary.cloudName`.
 4. Ajusta `media.alt` en español e inglés con una descripción real de la captura.
 
 `src/lib/cloudinary.ts` añade automáticamente `f_auto,q_auto` y `c_limit,w_` con `srcset` de 480, 800 y 1200 px. Las imágenes fuera de pantalla usan `loading="lazy"` y `decoding="async"`. El video usa `controls`, `poster`, `preload="metadata"` y un enlace alternativo; no se reproduce automáticamente.
@@ -59,10 +141,11 @@ Mientras no entregues los archivos, se muestran paneles de marcador de posición
 
 ## Publicar en GitHub Pages
 
-El repositorio tiene desactivado Pages y no se pudo activar mediante la API pública sin autenticación. Haz esto una vez:
+El repositorio tiene desactivado Pages. Haz esto una vez:
 
 1. Entra en **Settings → Pages** del repositorio.
 2. En **Build and deployment**, cambia **Source** a **GitHub Actions**.
-3. Guarda y confirma que el workflow `.github/workflows/deploy.yml` aparece en la pestaña **Actions**.
+3. Crea la variable de repositorio `VITE_ADMIN_WORKER_URL` con la URL pública del Worker.
+4. Guarda y confirma que el workflow `.github/workflows/deploy.yml` aparece en la pestaña **Actions**.
 
 Cada push a `main` ejecuta `npm ci`, `npm run build` y despliega `dist`. La URL objetivo es `https://S4m17-pro.github.io/developer-portfolio/`. No consideres el despliegue correcto hasta que el workflow termine en verde y la URL responda con el sitio.

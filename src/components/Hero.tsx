@@ -18,7 +18,7 @@ export function Hero() {
         <p className="hero-role mono">{role}</p>
         <div className="hero-actions">
           <a className="button-primary" href="#work">{t('exploreWork')}<ArrowUpRight size={16} aria-hidden="true" /></a>
-          <a className="text-link" href={site.github} target="_blank" rel="noreferrer noopener">GitHub <ArrowUpRight size={14} aria-hidden="true" /></a>
+          <a className="text-link" href={site.github} target="_blank" rel="noreferrer noopener">{t('githubLabel')} <ArrowUpRight size={14} aria-hidden="true" /></a>
         </div>
         <div className="hero-meta"><span className="mono">01 / 04</span><span className="meta-rule" aria-hidden="true" /><span className="mono">{t('heroMeta')}</span></div>
       </div>

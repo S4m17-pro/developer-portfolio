@@ -40,6 +40,37 @@ export interface Project {
   accent: 'lime' | 'cyan' | 'violet'
 }
 
+export interface TechnologyGroup {
+  label: Localized
+  items: string[]
+}
+
+export interface Site {
+  brand: string
+  brandMark: string
+  brandSuffix: string
+  displayName: string
+  role: Localized
+  github: string
+  availability: Localized | null
+  contact: {
+    email: string
+    linkedin: string
+    cv: string
+    location: string
+  }
+  cloudinary: {
+    cloudName: string
+  }
+  technologyGroups: TechnologyGroup[]
+}
+
+export interface PortfolioContent {
+  site: Site
+  projects: Project[]
+  translations: Record<Lang, Record<string, string>>
+}
+
 export function localize(value: Localized, lang: Lang): string {
   return value[lang]
 }

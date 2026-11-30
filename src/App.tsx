@@ -1,3 +1,4 @@
+import { lazy, Suspense } from 'react'
 import { About } from './components/About'
 import { Contact } from './components/Contact'
 import { Footer } from './components/Footer'
@@ -5,6 +6,9 @@ import { Header } from './components/Header'
 import { Hero } from './components/Hero'
 import { Projects } from './components/Projects'
 import { useI18n } from './i18n/I18nContext'
+
+const AdminEditor = lazy(() => import('./admin/AdminEditor').then((module) => ({ default: module.AdminEditor })))
+const showAdmin = typeof window !== 'undefined' && new URLSearchParams(window.location.search).get('admin') === '1'
 
 export default function App() {
   const { t } = useI18n()
@@ -21,6 +25,11 @@ export default function App() {
         <Contact />
       </main>
       <Footer />
+      {showAdmin && (
+        <Suspense fallback={null}>
+          <AdminEditor />
+        </Suspense>
+      )}
     </>
   )
 }

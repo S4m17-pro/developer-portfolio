@@ -1,0 +1,11 @@
+name = "developer-portfolio-admin"
+main = "index.ts"
+compatibility_date = "2026-11-29"
+
+[vars]
+OWNER = "S4m17-pro"
+REPO = "developer-portfolio"
+BRANCH = "main"
+CONTENT_PATH = "src/content/content.json"
+ALLOWED_ORIGIN = "https://S4m17-pro.github.io"
+PORTFOLIO_URL = "https://S4m17-pro.github.io/developer-portfolio/?admin=1"

@@ -1533,15 +1533,20 @@ body {
 }
 
 .admin-body {
-  display: grid;
-  flex: 1;
-  align-content: start;
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 0%;
   gap: 10px;
   min-height: 0;
   padding-right: 4px;
   overflow-y: auto;
-  scrollbar-color: var(--color-line) transparent;
+  overscroll-behavior: contain;
+  scrollbar-color: rgba(200, 241, 105, 0.55) rgba(255, 255, 255, 0.05);
   scrollbar-width: thin;
+}
+
+.admin-body > * {
+  flex-shrink: 0;
 }
 
 .admin-dirty {
@@ -1557,10 +1562,17 @@ body {
   background: var(--color-panel-2);
 }
 
+.admin-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 12px;
+  border-bottom: 1px solid var(--color-line);
+}
+
 .admin-card-title {
   margin: 0;
-  padding: 11px 12px;
-  border-bottom: 1px solid var(--color-line);
   color: var(--color-copy);
   font-size: 12px;
   font-weight: 700;
@@ -1569,11 +1581,65 @@ body {
   overflow-wrap: anywhere;
 }
 
+.admin-card-scroll {
+  display: flex;
+  gap: 4px;
+  flex-shrink: 0;
+}
+
+.admin-card-scroll button {
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  border: 1px solid var(--color-line);
+  border-radius: 6px;
+  background: var(--color-ink);
+  color: var(--color-muted);
+  cursor: pointer;
+  font-size: 12px;
+  line-height: 1;
+}
+
+.admin-card-scroll button:hover {
+  border-color: var(--color-lime);
+  color: var(--color-lime);
+}
+
 .admin-card-body {
   display: grid;
   gap: 12px;
   min-width: 0;
-  padding: 12px;
+  max-height: min(420px, 46vh);
+  padding: 12px 16px 12px 12px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-color: rgba(200, 241, 105, 0.55) rgba(255, 255, 255, 0.05);
+  scrollbar-width: thin;
+}
+
+.admin-body::-webkit-scrollbar,
+.admin-card-body::-webkit-scrollbar { width: 9px; }
+
+.admin-body::-webkit-scrollbar-track,
+.admin-card-body::-webkit-scrollbar-track {
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.admin-body::-webkit-scrollbar-thumb,
+.admin-card-body::-webkit-scrollbar-thumb {
+  border: 2px solid transparent;
+  border-radius: 999px;
+  background: rgba(200, 241, 105, 0.55);
+  background-clip: padding-box;
+}
+
+.admin-body::-webkit-scrollbar-thumb:hover,
+.admin-card-body::-webkit-scrollbar-thumb:hover {
+  background: var(--color-lime);
+  background-clip: padding-box;
 }
 
 .admin-project > summary,

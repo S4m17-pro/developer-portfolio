@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useId, useMemo, useState } from 'react'
+import { useCallback, useEffect, useId, useMemo, useRef, useState } from 'react'
 import type {
   EventKind,
   Localized,
@@ -351,10 +351,23 @@ function LinesField({ label, items, onChange, hint }: LinesFieldProps) {
 }
 
 function SectionCard({ title, children }: { title: string; children: React.ReactNode }) {
+  const bodyRef = useRef<HTMLDivElement>(null)
+
+  function scrollCard(delta: number) {
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    bodyRef.current?.scrollBy({ top: delta, behavior: reduceMotion ? 'auto' : 'smooth' })
+  }
+
   return (
     <section className="admin-card">
-      <h3 className="admin-card-title">{title}</h3>
-      <div className="admin-card-body">{children}</div>
+      <div className="admin-card-head">
+        <h3 className="admin-card-title">{title}</h3>
+        <div className="admin-card-scroll">
+          <button type="button" onClick={() => scrollCard(-160)} aria-label={`Subir en ${title}`}>↑</button>
+          <button type="button" onClick={() => scrollCard(160)} aria-label={`Bajar en ${title}`}>↓</button>
+        </div>
+      </div>
+      <div ref={bodyRef} className="admin-card-body">{children}</div>
     </section>
   )
 }

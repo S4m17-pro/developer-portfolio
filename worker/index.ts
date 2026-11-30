@@ -94,7 +94,7 @@ function cookieString(name: string, value: string, maxAge: number, url: URL): st
 
 function corsHeaders(env: Env): Headers {
   const headers = new Headers()
-  headers.set('Access-Control-Allow-Origin', optional(env, 'ALLOWED_ORIGIN', 'https://S4m17-pro.github.io'))
+  headers.set('Access-Control-Allow-Origin', optional(env, 'ALLOWED_ORIGIN', 'https://s4m17-pro.github.io'))
   headers.set('Access-Control-Allow-Credentials', 'true')
   headers.set('Vary', 'Origin')
   return headers
@@ -263,7 +263,7 @@ async function finishAuth(request: Request, env: Env): Promise<Response> {
   }, env)
 
   const headers = new Headers()
-  headers.set('Location', optional(env, 'PORTFOLIO_URL', 'https://S4m17-pro.github.io/developer-portfolio/?admin=1'))
+  headers.set('Location', optional(env, 'PORTFOLIO_URL', 'https://s4m17-pro.github.io/developer-portfolio/?admin=1'))
   headers.append('Set-Cookie', cookieString('admin_session', session, 8 * 60 * 60, url))
   headers.append('Set-Cookie', cookieString('oauth_state', '', 0, url))
   return new Response(null, { status: 302, headers })

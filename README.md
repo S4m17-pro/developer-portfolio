@@ -91,8 +91,8 @@ En producción, crea la variable de repositorio `VITE_ADMIN_WORKER_URL` con la U
 
 1. Abre la URL con `?admin=1`.
 2. Pulsa **Entrar con GitHub** y autoriza la GitHub App.
-3. Edita el JSON de `Todo`, `Perfil`, `Proyectos` o `Textos`.
-4. Pulsa **Aplicar sección** y después **Guardar en GitHub**.
+3. Edita los campos de **Perfil**, **Proyectos** o **Textos**. No hace falta tocar JSON.
+4. Pulsa **Guardar en GitHub**. Si te equivocas, usa **Descartar cambios**.
 5. El Worker valida la estructura, obtiene el SHA actual y crea el commit. GitHub Pages se actualizará en el siguiente despliegue.
 
 El endpoint `/api/session` comprueba la sesión, `/api/config` lee el JSON desde GitHub y `/api/save` valida y publica el cambio.

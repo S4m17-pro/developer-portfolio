@@ -8,6 +8,7 @@ import type { TranslationKey } from '../i18n/translations'
 const navigation: { href: string; key: TranslationKey }[] = [
   { href: '#about', key: 'navAbout' },
   { href: '#work', key: 'navWork' },
+  { href: '#events', key: 'navEvents' },
   { href: '#contact', key: 'navContact' },
 ]
 

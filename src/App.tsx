@@ -2,6 +2,7 @@ import { lazy, Suspense } from 'react'
 import { MotionConfig } from 'framer-motion'
 import { About } from './components/About'
 import { Contact } from './components/Contact'
+import { Events } from './components/Events'
 import { Footer } from './components/Footer'
 import { Header } from './components/Header'
 import { Hero } from './components/Hero'
@@ -23,6 +24,7 @@ export default function App() {
         <Hero />
         <About />
         <Projects />
+        <Events />
         <Contact />
       </main>
       <Footer />

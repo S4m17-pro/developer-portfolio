@@ -5,6 +5,7 @@ type UnknownRecord = Record<string, unknown>
 const projectCategories = ['featured', 'contribution', 'academic']
 const projectOrigins = ['team', 'collaboration', 'academic', 'hackathon', 'personal', 'unconfirmed']
 const projectAccents = ['lime', 'cyan', 'violet']
+const eventKinds = ['hackathon', 'conference', 'bootcamp', 'workshop', 'course']
 const requiredTranslationKeys = [
   'documentTitle',
   'documentDescription',
@@ -16,6 +17,7 @@ const requiredTranslationKeys = [
   'navLabel',
   'navAbout',
   'navWork',
+  'navEvents',
   'navContact',
   'openMenu',
   'closeMenu',
@@ -58,6 +60,22 @@ const requiredTranslationKeys = [
   'videoLink',
   'noteLabel',
   'footnote',
+  'eventsLabel',
+  'eventsTitleA',
+  'eventsTitleB',
+  'eventsIntro',
+  'eventFilterLabel',
+  'eventFilterAll',
+  'eventFilterHackathon',
+  'eventFilterConference',
+  'eventFilterBootcamp',
+  'eventFilterWorkshop',
+  'eventFilterCourse',
+  'eventOrganizerLabel',
+  'eventLocationLabel',
+  'eventParticipationLabel',
+  'learningsLabel',
+  'eventEmptyState',
   'contactLabel',
   'contactTitleA',
   'contactTitleB',
@@ -92,6 +110,10 @@ function isLocalized(value: unknown): boolean {
 
 function isOptionalLocalized(value: unknown): boolean {
   return value === undefined || isLocalized(value)
+}
+
+function isLocalizedList(value: unknown): boolean {
+  return isRecord(value) && isStringArray(value.es) && isStringArray(value.en)
 }
 
 function isStringArray(value: unknown): boolean {
@@ -146,6 +168,17 @@ function isProject(value: unknown): boolean {
   return isStringIn(value.accent, projectAccents)
 }
 
+function isEvent(value: unknown): boolean {
+  if (!isRecord(value)) return false
+  if (!isString(value.id) || !isString(value.title)) return false
+  if (!isStringIn(value.kind, eventKinds)) return false
+  if (!isLocalized(value.date) || !isLocalized(value.organizer) || !isLocalized(value.location)) return false
+  if (!isLocalized(value.participation) || !isLocalized(value.summary)) return false
+  if (!isLocalizedList(value.learnings) || !isStringArray(value.tags)) return false
+  if (!Array.isArray(value.links) || !value.links.every(isProjectLink)) return false
+  return isStringIn(value.accent, projectAccents)
+}
+
 function isSite(value: unknown): boolean {
   if (!isRecord(value)) return false
   if (![value.brand, value.brandMark, value.brandSuffix, value.displayName, value.github].every(isString)) return false
@@ -172,5 +205,6 @@ export function isPortfolioContent(value: unknown): value is PortfolioContent {
   if (!isRecord(value)) return false
   if (!isSite(value.site)) return false
   if (!Array.isArray(value.projects) || !value.projects.every(isProject)) return false
+  if (!Array.isArray(value.events) || !value.events.every(isEvent)) return false
   return isTranslations(value.translations)
 }

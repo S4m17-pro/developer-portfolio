@@ -1,7 +1,10 @@
 import { useCallback, useEffect, useId, useMemo, useState } from 'react'
 import type {
+  EventKind,
   Localized,
+  LocalizedList,
   PortfolioContent,
+  PortfolioEvent,
   Project,
   ProjectCategory,
   ProjectMedia,
@@ -11,7 +14,7 @@ import type {
 const workerUrl = import.meta.env.VITE_ADMIN_WORKER_URL?.replace(/\/$/, '')
 const homeUrl = import.meta.env.BASE_URL || '/'
 
-type SectionId = 'site' | 'projects' | 'translations'
+type SectionId = 'site' | 'projects' | 'events' | 'translations'
 type Status = { kind: 'idle' | 'loading' | 'success' | 'error'; message: string }
 
 const projectCategories: ProjectCategory[] = ['featured', 'contribution', 'academic']
@@ -25,6 +28,7 @@ const projectOrigins: ProjectOrigin[] = [
 ]
 const accents: Project['accent'][] = ['lime', 'cyan', 'violet']
 const mediaKinds: ProjectMedia['kind'][] = ['image', 'video', 'placeholder']
+const eventKinds: EventKind[] = ['hackathon', 'conference', 'bootcamp', 'workshop', 'course']
 
 const categoryLabels: Record<ProjectCategory, string> = {
   featured: 'Destacado',
@@ -41,6 +45,14 @@ const originLabels: Record<ProjectOrigin, string> = {
   unconfirmed: 'Por confirmar',
 }
 
+const eventKindLabels: Record<EventKind, string> = {
+  hackathon: 'Hackathon',
+  conference: 'Conferencia',
+  bootcamp: 'Bootcamp',
+  workshop: 'Taller',
+  course: 'Curso',
+}
+
 const translationGroups: { title: string; keys: string[] }[] = [
   {
     title: 'SEO y título',
@@ -54,6 +66,7 @@ const translationGroups: { title: string; keys: string[] }[] = [
       'navLabel',
       'navAbout',
       'navWork',
+      'navEvents',
       'navContact',
       'openMenu',
       'closeMenu',
@@ -107,6 +120,27 @@ const translationGroups: { title: string; keys: string[] }[] = [
     ],
   },
   {
+    title: 'Eventos y aprendizaje',
+    keys: [
+      'eventsLabel',
+      'eventsTitleA',
+      'eventsTitleB',
+      'eventsIntro',
+      'eventFilterLabel',
+      'eventFilterAll',
+      'eventFilterHackathon',
+      'eventFilterConference',
+      'eventFilterBootcamp',
+      'eventFilterWorkshop',
+      'eventFilterCourse',
+      'eventOrganizerLabel',
+      'eventLocationLabel',
+      'eventParticipationLabel',
+      'learningsLabel',
+      'eventEmptyState',
+    ],
+  },
+  {
     title: 'Contacto',
     keys: [
       'contactLabel',
@@ -131,6 +165,7 @@ const translationGroups: { title: string; keys: string[] }[] = [
 const sections: { id: SectionId; label: string }[] = [
   { id: 'site', label: 'Perfil' },
   { id: 'projects', label: 'Proyectos' },
+  { id: 'events', label: 'Eventos' },
   { id: 'translations', label: 'Textos' },
 ]
 
@@ -178,6 +213,23 @@ function createProject(): Project {
     tags: [],
     links: [],
     media: { kind: 'placeholder', alt: { es: '', en: '' } },
+    accent: 'lime',
+  }
+}
+
+function createEvent(): PortfolioEvent {
+  return {
+    id: `evento-${Date.now()}`,
+    title: 'Nuevo evento',
+    kind: 'hackathon',
+    date: { es: '', en: '' },
+    organizer: { es: '', en: '' },
+    location: { es: '', en: '' },
+    participation: { es: '', en: '' },
+    summary: { es: '', en: '' },
+    learnings: { es: [], en: [] },
+    tags: [],
+    links: [],
     accent: 'lime',
   }
 }
@@ -478,6 +530,124 @@ function ProjectEditor({ project, index, total, onChange, onMove, onRemove }: Pr
   )
 }
 
+function LocalizedListField({
+  label,
+  value,
+  onChange,
+}: {
+  label: string
+  value: LocalizedList
+  onChange: (value: LocalizedList) => void
+}) {
+  return (
+    <div className="admin-localized">
+      <span className="admin-sublabel">{label}</span>
+      <div className="admin-grid-2">
+        <LinesField label="Español" items={value.es} hint="Una por línea." onChange={(es) => onChange({ ...value, es })} />
+        <LinesField label="English" items={value.en} onChange={(en) => onChange({ ...value, en })} />
+      </div>
+    </div>
+  )
+}
+
+type EventEditorProps = {
+  event: PortfolioEvent
+  index: number
+  total: number
+  onChange: (event: PortfolioEvent) => void
+  onMove: (delta: number) => void
+  onRemove: () => void
+}
+
+function EventEditor({ event, index, total, onChange, onMove, onRemove }: EventEditorProps) {
+  function update(change: (draft: PortfolioEvent) => void) {
+    const draft = clone(event)
+    change(draft)
+    onChange(draft)
+  }
+
+  return (
+    <details className="admin-card admin-project" open={index === 0}>
+      <summary>
+        <strong>{event.title || 'Sin título'}</strong>
+        <span className="mono">{event.id}</span>
+      </summary>
+      <div className="admin-card-body">
+        <div className="admin-row admin-row-tools">
+          <button type="button" disabled={index === 0} onClick={() => onMove(-1)}>↑ Subir</button>
+          <button type="button" disabled={index === total - 1} onClick={() => onMove(1)}>↓ Bajar</button>
+          <button type="button" className="admin-danger" onClick={onRemove}>Eliminar</button>
+        </div>
+
+        <div className="admin-grid-2">
+          <Field label="Título" value={event.title} onChange={(title) => update((draft) => { draft.title = title })} />
+          <Field label="ID" value={event.id} onChange={(id) => update((draft) => { draft.id = id })} hint="Identificador único; no tiene espacios." />
+        </div>
+
+        <SelectField
+          label="Tipo de evento"
+          value={event.kind}
+          options={eventKinds}
+          format={(value) => eventKindLabels[value]}
+          onChange={(kind) => update((draft) => { draft.kind = kind })}
+        />
+        <SelectField
+          label="Color"
+          value={event.accent}
+          options={accents}
+          onChange={(accent) => update((draft) => { draft.accent = accent })}
+        />
+
+        <LocalizedField label="Fecha" value={event.date} onChange={(date) => update((draft) => { draft.date = date })} />
+        <LocalizedField label="Participación" value={event.participation} onChange={(participation) => update((draft) => { draft.participation = participation })} />
+        <LocalizedField label="Organiza" value={event.organizer} onChange={(organizer) => update((draft) => { draft.organizer = organizer })} />
+        <LocalizedField label="Lugar" value={event.location} onChange={(location) => update((draft) => { draft.location = location })} />
+        <LocalizedField label="Resumen" value={event.summary} multiline onChange={(summary) => update((draft) => { draft.summary = summary })} />
+
+        <LocalizedListField
+          label="Aprendizajes"
+          value={event.learnings}
+          onChange={(learnings) => update((draft) => { draft.learnings = learnings })}
+        />
+        <LinesField label="Etiquetas" items={event.tags} onChange={(tags) => update((draft) => { draft.tags = tags })} />
+
+        <div className="admin-localized">
+          <span className="admin-sublabel">Enlaces</span>
+          {event.links.map((link, linkIndex) => (
+            <div className="admin-nested" key={linkIndex}>
+              <LocalizedField
+                label="Texto del enlace"
+                value={link.label}
+                onChange={(label) => update((draft) => { draft.links[linkIndex].label = label })}
+              />
+              <Field
+                label="URL"
+                value={link.url}
+                placeholder="https://..."
+                onChange={(url) => update((draft) => { draft.links[linkIndex].url = url })}
+              />
+              <button
+                type="button"
+                className="admin-danger"
+                onClick={() => update((draft) => { draft.links.splice(linkIndex, 1) })}
+              >
+                Quitar enlace
+              </button>
+            </div>
+          ))}
+          <button
+            type="button"
+            className="admin-secondary"
+            onClick={() => update((draft) => { draft.links.push({ label: { es: '', en: '' }, url: '' }) })}
+          >
+            + Añadir enlace
+          </button>
+        </div>
+      </div>
+    </details>
+  )
+}
+
 export function AdminEditor() {
   const [content, setContent] = useState<PortfolioContent | null>(null)
   const [savedContent, setSavedContent] = useState('')
@@ -726,6 +896,33 @@ export function AdminEditor() {
                   />
                 ))}
                 {content.projects.length === 0 && <p className="admin-note">No hay proyectos. Añade el primero.</p>}
+              </>
+            )}
+
+            {section === 'events' && (
+              <>
+                <div className="admin-row admin-row-tools">
+                  <button type="button" className="admin-secondary" onClick={() => mutate((draft) => { draft.events.push(createEvent()) })}>
+                    + Añadir evento
+                  </button>
+                </div>
+                {content.events.map((event, index) => (
+                  <EventEditor
+                    key={`${event.id}-${index}`}
+                    event={event}
+                    index={index}
+                    total={content.events.length}
+                    onChange={(next) => mutate((draft) => { draft.events[index] = next })}
+                    onMove={(delta) => mutate((draft) => {
+                      const target = index + delta
+                      if (target < 0 || target >= draft.events.length) return
+                      const [moved] = draft.events.splice(index, 1)
+                      if (moved) draft.events.splice(target, 0, moved)
+                    })}
+                    onRemove={() => mutate((draft) => { draft.events.splice(index, 1) })}
+                  />
+                ))}
+                {content.events.length === 0 && <p className="admin-note">No hay eventos. Añade el primero.</p>}
               </>
             )}
 

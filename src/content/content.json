@@ -337,6 +337,77 @@
       "accent": "lime"
     }
   ],
+  "events": [
+    {
+      "id": "hackathon-2026-event",
+      "title": "Hackathon 2026",
+      "kind": "hackathon",
+      "date": { "es": "2026", "en": "2026" },
+      "organizer": { "es": "Por confirmar", "en": "To confirm" },
+      "location": { "es": "Por confirmar", "en": "To confirm" },
+      "participation": { "es": "Participante", "en": "Participant" },
+      "summary": {
+        "es": "Proyecto desarrollado durante el hackathon. Completa aquí los datos reales desde el panel.",
+        "en": "Project built during the hackathon. Fill in the real details here from the panel."
+      },
+      "learnings": {
+        "es": ["Trabajo en equipo", "Prototipado rápido"],
+        "en": ["Teamwork", "Rapid prototyping"]
+      },
+      "tags": ["React", "TypeScript"],
+      "links": [
+        {
+          "label": { "es": "Ver demo", "en": "View demo" },
+          "url": "https://hackathon2026-tau-sage.vercel.app"
+        },
+        {
+          "label": { "es": "Ver código", "en": "View code" },
+          "url": "https://github.com/S4m17-pro/Hackathon2026"
+        }
+      ],
+      "accent": "lime"
+    },
+    {
+      "id": "bootcamp-desarrollo-web",
+      "title": "Bootcamp de desarrollo web",
+      "kind": "bootcamp",
+      "date": { "es": "Por confirmar", "en": "To confirm" },
+      "organizer": { "es": "Bootcamp de desarrollo web", "en": "Web development bootcamp" },
+      "location": { "es": "Por confirmar", "en": "To confirm" },
+      "participation": { "es": "Estudiante", "en": "Student" },
+      "summary": {
+        "es": "Formación práctica en desarrollo web. Sustituye este texto por lo que realmente aprendiste.",
+        "en": "Hands-on web development training. Replace this text with what you actually learned."
+      },
+      "learnings": {
+        "es": ["HTML y CSS", "JavaScript", "React"],
+        "en": ["HTML and CSS", "JavaScript", "React"]
+      },
+      "tags": ["HTML", "CSS", "JavaScript", "React"],
+      "links": [],
+      "accent": "cyan"
+    },
+    {
+      "id": "conferencia-tecnologia",
+      "title": "Conferencia de tecnología",
+      "kind": "conference",
+      "date": { "es": "Por confirmar", "en": "To confirm" },
+      "organizer": { "es": "Conferencia de tecnología", "en": "Technology conference" },
+      "location": { "es": "Por confirmar", "en": "To confirm" },
+      "participation": { "es": "Asistente", "en": "Attendee" },
+      "summary": {
+        "es": "Charlas y talleres sobre desarrollo de software. Añade el nombre real y las charlas que te interesaron.",
+        "en": "Talks and workshops about software development. Add the real name and the talks you found useful."
+      },
+      "learnings": {
+        "es": ["Arquitectura de software", "Buenas prácticas"],
+        "en": ["Software architecture", "Best practices"]
+      },
+      "tags": ["Web", "Software"],
+      "links": [],
+      "accent": "violet"
+    }
+  ],
   "translations": {
     "es": {
       "documentTitle": "Samuel — Desarrollador de software",
@@ -349,6 +420,7 @@
       "navLabel": "Navegación principal",
       "navAbout": "Sobre mí",
       "navWork": "Proyectos",
+      "navEvents": "Eventos",
       "navContact": "Contacto",
       "openMenu": "Abrir menú de navegación",
       "closeMenu": "Cerrar menú de navegación",
@@ -391,7 +463,23 @@
       "videoLink": "Abrir video",
       "noteLabel": "Nota",
       "footnote": "Los proyectos y las contribuciones se describen según la información pública disponible. Puedes actualizarlos desde el panel de edición.",
-      "contactLabel": "03 — CONTACTO",
+      "eventsLabel": "03 — EVENTOS Y APRENDIZAJE",
+      "eventsTitleA": "Donde estuve.",
+      "eventsTitleB": "Lo que aprendí.",
+      "eventsIntro": "Hackathons, conferencias y formación práctica que han sumado a mi camino.",
+      "eventFilterLabel": "Filtrar eventos",
+      "eventFilterAll": "Todos",
+      "eventFilterHackathon": "Hackathons",
+      "eventFilterConference": "Conferencias",
+      "eventFilterBootcamp": "Bootcamps",
+      "eventFilterWorkshop": "Talleres",
+      "eventFilterCourse": "Cursos",
+      "eventOrganizerLabel": "Organiza",
+      "eventLocationLabel": "Lugar",
+      "eventParticipationLabel": "Participación",
+      "learningsLabel": "Aprendizajes",
+      "eventEmptyState": "Aún no hay eventos en esta categoría.",
+      "contactLabel": "04 — CONTACTO",
       "contactTitleA": "¿Construimos algo",
       "contactTitleB": "bueno juntos?",
       "contactText": "Mi canal confirmado es el perfil de GitHub. Puedes añadir correo, LinkedIn, ubicación y CV cuando lo desees.",
@@ -417,6 +505,7 @@
       "navLabel": "Main navigation",
       "navAbout": "About",
       "navWork": "Projects",
+      "navEvents": "Events",
       "navContact": "Contact",
       "openMenu": "Open navigation menu",
       "closeMenu": "Close navigation menu",
@@ -459,7 +548,23 @@
       "videoLink": "Open video",
       "noteLabel": "Note",
       "footnote": "Projects and contributions are described using available public information. You can update them from the editor.",
-      "contactLabel": "03 — CONTACT",
+      "eventsLabel": "03 — EVENTS AND LEARNING",
+      "eventsTitleA": "Where I've been.",
+      "eventsTitleB": "What I learned.",
+      "eventsIntro": "Hackathons, conferences and hands-on training that shaped my path.",
+      "eventFilterLabel": "Filter events",
+      "eventFilterAll": "All",
+      "eventFilterHackathon": "Hackathons",
+      "eventFilterConference": "Conferences",
+      "eventFilterBootcamp": "Bootcamps",
+      "eventFilterWorkshop": "Workshops",
+      "eventFilterCourse": "Courses",
+      "eventOrganizerLabel": "Organized by",
+      "eventLocationLabel": "Location",
+      "eventParticipationLabel": "Participation",
+      "learningsLabel": "Learnings",
+      "eventEmptyState": "No events in this category yet.",
+      "contactLabel": "04 — CONTACT",
       "contactTitleA": "Shall we build",
       "contactTitleB": "something good?",
       "contactText": "My confirmed channel is my GitHub profile. You can add email, LinkedIn, location, and CV whenever you are ready.",

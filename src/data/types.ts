@@ -12,6 +12,13 @@ export type ProjectOrigin =
   | 'personal'
   | 'unconfirmed'
 
+export type EventKind = 'hackathon' | 'conference' | 'bootcamp' | 'workshop' | 'course'
+
+export interface LocalizedList {
+  es: string[]
+  en: string[]
+}
+
 export interface ProjectMedia {
   kind: 'image' | 'video' | 'placeholder'
   src?: string
@@ -45,6 +52,21 @@ export interface TechnologyGroup {
   items: string[]
 }
 
+export interface PortfolioEvent {
+  id: string
+  title: string
+  kind: EventKind
+  date: Localized
+  organizer: Localized
+  location: Localized
+  participation: Localized
+  summary: Localized
+  learnings: LocalizedList
+  tags: string[]
+  links: ProjectLink[]
+  accent: 'lime' | 'cyan' | 'violet'
+}
+
 export interface Site {
   brand: string
   brandMark: string
@@ -68,6 +90,7 @@ export interface Site {
 export interface PortfolioContent {
   site: Site
   projects: Project[]
+  events: PortfolioEvent[]
   translations: Record<Lang, Record<string, string>>
 }
 

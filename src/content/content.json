@@ -21,16 +21,39 @@
     },
     "technologyGroups": [
       {
-        "label": { "es": "Lenguajes", "en": "Languages" },
-        "items": ["TypeScript", "JavaScript", "Java", "Python"]
+        "label": {
+          "es": "Lenguajes",
+          "en": "Languages"
+        },
+        "items": [
+          "TypeScript",
+          "JavaScript",
+          "Java",
+          "Python"
+        ]
       },
       {
-        "label": { "es": "Web e interfaces", "en": "Web and interfaces" },
-        "items": ["React", "Next.js", "Tailwind CSS"]
+        "label": {
+          "es": "Web e interfaces",
+          "en": "Web and interfaces"
+        },
+        "items": [
+          "React",
+          "Next.js",
+          "Nest.js",
+          "Tailwind CSS"
+        ]
       },
       {
-        "label": { "es": "Datos y flujo de trabajo", "en": "Data and workflow" },
-        "items": ["PostgreSQL", "Prisma", "Git"]
+        "label": {
+          "es": "Datos y flujo de trabajo",
+          "en": "Data and workflow"
+        },
+        "items": [
+          "PostgreSQL",
+          "Prisma",
+          "Git"
+        ]
       }
     ]
   },
@@ -39,18 +62,36 @@
       "id": "unifind",
       "title": "UniFind",
       "featured": true,
-      "categories": ["featured"],
+      "categories": [
+        "featured"
+      ],
       "origin": "team",
-      "type": { "es": "Aplicación web", "en": "Web application" },
-      "role": { "es": "Proyecto de equipo", "en": "Team project" },
+      "type": {
+        "es": "Aplicación web",
+        "en": "Web application"
+      },
+      "role": {
+        "es": "Proyecto de equipo",
+        "en": "Team project"
+      },
       "summary": {
         "es": "Plataforma web para gestionar objetos perdidos en la Universidad Libre Seccional Barranquilla: catálogo público, reclamos por correo, panel de vigilancia con códigos QR y firma de entrega, y reporte de donaciones para Bienestar Universitario.",
         "en": "Web platform for managing lost items at Universidad Libre Seccional Barranquilla: a public catalog, email claims, a security desk panel with QR codes and signed handovers, and a donation report for student welfare."
       },
-      "tags": ["Next.js 15", "React 19", "TypeScript", "Prisma", "PostgreSQL", "Auth.js"],
+      "tags": [
+        "Next.js 15",
+        "React 19",
+        "TypeScript",
+        "Prisma",
+        "PostgreSQL",
+        "Auth.js"
+      ],
       "links": [
         {
-          "label": { "es": "Ver código", "en": "View code" },
+          "label": {
+            "es": "Ver código",
+            "en": "View code"
+          },
           "url": "https://github.com/S4m17-pro/Unifind"
         }
       ],
@@ -71,18 +112,36 @@
       "id": "maternity-ai",
       "title": "Maternity AI Web",
       "featured": true,
-      "categories": ["featured", "contribution"],
+      "categories": [
+        "featured",
+        "contribution"
+      ],
       "origin": "collaboration",
-      "type": { "es": "Contribución frontend", "en": "Frontend contribution" },
-      "role": { "es": "Contribución al frontend", "en": "Frontend contribution" },
+      "type": {
+        "es": "Contribución frontend",
+        "en": "Frontend contribution"
+      },
+      "role": {
+        "es": "Contribución al frontend",
+        "en": "Frontend contribution"
+      },
       "summary": {
         "es": "Colaboración en el desarrollo del frontend de MaternityAI, una aplicación web de acompañamiento materno con asistente virtual basado en IA. Mi participación se limita al frontend del producto.",
         "en": "Collaboration on the frontend of MaternityAI, a maternal-support web application with an AI-based virtual assistant. My contribution was limited to the product frontend."
       },
-      "tags": ["React 19", "TypeScript", "Vite", "React Router", "Axios"],
+      "tags": [
+        "React 19",
+        "TypeScript",
+        "Vite",
+        "React Router",
+        "Axios"
+      ],
       "links": [
         {
-          "label": { "es": "Ver código", "en": "View code" },
+          "label": {
+            "es": "Ver código",
+            "en": "View code"
+          },
           "url": "https://github.com/Anamaury16/MaternityAi-Web"
         }
       ],
@@ -105,18 +164,33 @@
       "id": "optimo",
       "title": "Óptimo Perfumería",
       "featured": true,
-      "categories": ["featured", "contribution"],
+      "categories": [
+        "featured",
+        "contribution"
+      ],
       "origin": "collaboration",
-      "type": { "es": "Sitio en producción", "en": "Live website" },
-      "role": { "es": "Colaboración · alcance por confirmar", "en": "Collaboration · scope to confirm" },
+      "type": {
+        "es": "Sitio en producción",
+        "en": "Live website"
+      },
+      "role": {
+        "es": "Colaboración · alcance por confirmar",
+        "en": "Collaboration · scope to confirm"
+      },
       "summary": {
         "es": "Sitio público de una perfumería. Se presenta como una colaboración en un producto real ya publicado, sin atribuir su autoría total.",
         "en": "A public website for a perfumery. Presented as a collaboration on a real published product, without claiming full authorship."
       },
-      "tags": ["Sitio público", "Colaboración"],
+      "tags": [
+        "Sitio público",
+        "Colaboración"
+      ],
       "links": [
         {
-          "label": { "es": "Visitar sitio", "en": "Visit site" },
+          "label": {
+            "es": "Visitar sitio",
+            "en": "Visit site"
+          },
           "url": "https://www.optimoperfumeria.co/"
         }
       ],
@@ -137,18 +211,36 @@
       "id": "app-rest",
       "title": "APP_REST",
       "featured": true,
-      "categories": ["featured", "contribution"],
+      "categories": [
+        "featured",
+        "contribution"
+      ],
       "origin": "collaboration",
-      "type": { "es": "Backend REST", "en": "REST backend" },
-      "role": { "es": "Colaboración · aporte por confirmar", "en": "Collaboration · contribution to confirm" },
+      "type": {
+        "es": "Backend REST",
+        "en": "REST backend"
+      },
+      "role": {
+        "es": "Colaboración · aporte por confirmar",
+        "en": "Collaboration · contribution to confirm"
+      },
       "summary": {
         "es": "El repositorio enlazado corresponde al backend de una aplicación REST de evaluación de salud mental: semáforo de riesgo, autenticación JWT, análisis con IA y persistencia en PostgreSQL. Las capturas previstas son del frontend, cuyo repositorio no está confirmado aquí.",
         "en": "The linked repository is the backend of a REST mental-health assessment application: risk traffic light, JWT authentication, AI analysis, and PostgreSQL persistence. The planned screenshots are of the frontend, whose repository is not confirmed here."
       },
-      "tags": ["TypeScript", "Express", "PostgreSQL", "Drizzle ORM", "WebSockets"],
+      "tags": [
+        "TypeScript",
+        "Express",
+        "PostgreSQL",
+        "Drizzle ORM",
+        "WebSockets"
+      ],
       "links": [
         {
-          "label": { "es": "Ver código", "en": "View code" },
+          "label": {
+            "es": "Ver código",
+            "en": "View code"
+          },
           "url": "https://github.com/hleonez/Backend_APP_REST-2026_2"
         }
       ],
@@ -171,13 +263,22 @@
       "featured": false,
       "categories": [],
       "origin": "unconfirmed",
-      "type": { "es": "Proyecto de juego", "en": "Game project" },
-      "role": { "es": "Detalles por confirmar", "en": "Details to confirm" },
+      "type": {
+        "es": "Proyecto de juego",
+        "en": "Game project"
+      },
+      "role": {
+        "es": "Detalles por confirmar",
+        "en": "Details to confirm"
+      },
       "summary": {
         "es": "Proyecto de buscaminas incluido en el portafolio. El enlace compartido no estaba disponible públicamente al verificarlo, así que la descripción y el enlace quedan pendientes de confirmación.",
         "en": "Minesweeper project included in this portfolio. The shared link was not publicly available during verification, so the description and link remain to be confirmed."
       },
-      "tags": ["Juego", "Pendiente de confirmación"],
+      "tags": [
+        "Juego",
+        "Pendiente de confirmación"
+      ],
       "links": [],
       "note": {
         "es": "El repositorio devolvió 404. Actualiza el dato desde el panel de edición cuando tengas el enlace correcto.",
@@ -198,16 +299,28 @@
       "featured": false,
       "categories": [],
       "origin": "unconfirmed",
-      "type": { "es": "Prototipo interactivo", "en": "Interactive prototype" },
-      "role": { "es": "Proyecto · rol por confirmar", "en": "Project · role to confirm" },
+      "type": {
+        "es": "Prototipo interactivo",
+        "en": "Interactive prototype"
+      },
+      "role": {
+        "es": "Proyecto · rol por confirmar",
+        "en": "Project · role to confirm"
+      },
       "summary": {
         "es": "Prototipo interactivo de museo digital desarrollado en TypeScript. El repositorio público no incluye README, por lo que el alcance y el rol se describen con prudencia.",
         "en": "Interactive digital museum prototype built with TypeScript. The public repository has no README, so scope and role are described conservatively."
       },
-      "tags": ["TypeScript", "Prototipo"],
+      "tags": [
+        "TypeScript",
+        "Prototipo"
+      ],
       "links": [
         {
-          "label": { "es": "Ver código", "en": "View code" },
+          "label": {
+            "es": "Ver código",
+            "en": "View code"
+          },
           "url": "https://github.com/S4m17-pro/Prototipo-Museo-Digital-Interactivo"
         }
       ],
@@ -224,18 +337,33 @@
       "id": "preguntados",
       "title": "Preguntados",
       "featured": false,
-      "categories": ["contribution"],
+      "categories": [
+        "contribution"
+      ],
       "origin": "collaboration",
-      "type": { "es": "Aplicación de escritorio", "en": "Desktop application" },
-      "role": { "es": "Proyecto colaborativo · rol por confirmar", "en": "Collaborative project · role to confirm" },
+      "type": {
+        "es": "Aplicación de escritorio",
+        "en": "Desktop application"
+      },
+      "role": {
+        "es": "Proyecto colaborativo · rol por confirmar",
+        "en": "Collaborative project · role to confirm"
+      },
       "summary": {
         "es": "Aplicación de escritorio de preguntas y respuestas con Python y CustomTkinter: categorías, temporizador, ranking en Supabase y panel de administración.",
         "en": "Desktop trivia application built with Python and CustomTkinter: categories, timers, a Supabase leaderboard, and an admin panel."
       },
-      "tags": ["Python", "CustomTkinter", "Supabase"],
+      "tags": [
+        "Python",
+        "CustomTkinter",
+        "Supabase"
+      ],
       "links": [
         {
-          "label": { "es": "Ver código", "en": "View code" },
+          "label": {
+            "es": "Ver código",
+            "en": "View code"
+          },
           "url": "https://github.com/SebastianArrieta/Preguntados"
         }
       ],
@@ -252,18 +380,32 @@
       "id": "siul",
       "title": "SIUL",
       "featured": false,
-      "categories": ["academic"],
+      "categories": [
+        "academic"
+      ],
       "origin": "academic",
-      "type": { "es": "Proyecto académico", "en": "Academic project" },
-      "role": { "es": "Proyecto académico · coautor", "en": "Academic project · co-author" },
+      "type": {
+        "es": "Proyecto académico",
+        "en": "Academic project"
+      },
+      "role": {
+        "es": "Proyecto académico · coautor",
+        "en": "Academic project · co-author"
+      },
       "summary": {
         "es": "Proyecto final de la asignatura Programación 1, desarrollado en Java con Sebastián Arrieta. El README registra a Samuel León como coautor.",
         "en": "Final project for the Programming 1 course, developed in Java with Sebastián Arrieta. The README lists Samuel León as a co-author."
       },
-      "tags": ["Java", "Programación 1"],
+      "tags": [
+        "Java",
+        "Programación 1"
+      ],
       "links": [
         {
-          "label": { "es": "Ver código", "en": "View code" },
+          "label": {
+            "es": "Ver código",
+            "en": "View code"
+          },
           "url": "https://github.com/SebastianArrieta/SIUL"
         }
       ],
@@ -280,18 +422,33 @@
       "id": "vct-project-db",
       "title": "VCT Project DB",
       "featured": false,
-      "categories": ["academic"],
+      "categories": [
+        "academic"
+      ],
       "origin": "academic",
-      "type": { "es": "Base de datos", "en": "Database project" },
-      "role": { "es": "Proyecto de equipo · rol por confirmar", "en": "Team project · role to confirm" },
+      "type": {
+        "es": "Base de datos",
+        "en": "Database project"
+      },
+      "role": {
+        "es": "Proyecto de equipo · rol por confirmar",
+        "en": "Team project · role to confirm"
+      },
       "summary": {
         "es": "Proyecto de base de datos para información de VCT (agentes, equipos y partidas), con esquema PostgreSQL e infraestructura Docker. El README describe el flujo de trabajo del equipo.",
         "en": "Database project for VCT data (agents, teams, and matches), with a PostgreSQL schema and Docker setup. The README describes the team workflow."
       },
-      "tags": ["Python", "PostgreSQL", "Docker"],
+      "tags": [
+        "Python",
+        "PostgreSQL",
+        "Docker"
+      ],
       "links": [
         {
-          "label": { "es": "Ver código", "en": "View code" },
+          "label": {
+            "es": "Ver código",
+            "en": "View code"
+          },
           "url": "https://github.com/S4m17-pro/vct-project-db"
         }
       ],
@@ -308,22 +465,39 @@
       "id": "hackathon-2026",
       "title": "Hackathon 2026",
       "featured": true,
-      "categories": ["featured"],
+      "categories": [
+        "featured"
+      ],
       "origin": "hackathon",
-      "type": { "es": "Proyecto de hackathon", "en": "Hackathon project" },
-      "role": { "es": "Hackathon · rol por confirmar", "en": "Hackathon · role to confirm" },
+      "type": {
+        "es": "Proyecto de hackathon",
+        "en": "Hackathon project"
+      },
+      "role": {
+        "es": "Hackathon · rol por confirmar",
+        "en": "Hackathon · role to confirm"
+      },
       "summary": {
         "es": "Proyecto desarrollado en un hackathon, escrito principalmente en TypeScript, con una demo pública desplegada en Vercel. El equipo y el alcance exacto quedan por documentar.",
         "en": "Project built during a hackathon, written mainly in TypeScript, with a public demo deployed on Vercel. The team and exact scope remain to be documented."
       },
-      "tags": ["TypeScript", "Hackathon"],
+      "tags": [
+        "TypeScript",
+        "Hackathon"
+      ],
       "links": [
         {
-          "label": { "es": "Ver demo", "en": "View demo" },
+          "label": {
+            "es": "Ver demo",
+            "en": "View demo"
+          },
           "url": "https://hackathon2026-tau-sage.vercel.app"
         },
         {
-          "label": { "es": "Ver código", "en": "View code" },
+          "label": {
+            "es": "Ver código",
+            "en": "View code"
+          },
           "url": "https://github.com/S4m17-pro/Hackathon2026"
         }
       ],
@@ -342,26 +516,53 @@
       "id": "hackathon-2026-event",
       "title": "Hackathon 2026",
       "kind": "hackathon",
-      "date": { "es": "2026", "en": "2026" },
-      "organizer": { "es": "Por confirmar", "en": "To confirm" },
-      "location": { "es": "Por confirmar", "en": "To confirm" },
-      "participation": { "es": "Participante", "en": "Participant" },
+      "date": {
+        "es": "2026",
+        "en": "2026"
+      },
+      "organizer": {
+        "es": "Por confirmar",
+        "en": "To confirm"
+      },
+      "location": {
+        "es": "Por confirmar",
+        "en": "To confirm"
+      },
+      "participation": {
+        "es": "Participante",
+        "en": "Participant"
+      },
       "summary": {
         "es": "Proyecto desarrollado durante el hackathon. Completa aquí los datos reales desde el panel.",
         "en": "Project built during the hackathon. Fill in the real details here from the panel."
       },
       "learnings": {
-        "es": ["Trabajo en equipo", "Prototipado rápido"],
-        "en": ["Teamwork", "Rapid prototyping"]
+        "es": [
+          "Trabajo en equipo",
+          "Prototipado rápido"
+        ],
+        "en": [
+          "Teamwork",
+          "Rapid prototyping"
+        ]
       },
-      "tags": ["React", "TypeScript"],
+      "tags": [
+        "React",
+        "TypeScript"
+      ],
       "links": [
         {
-          "label": { "es": "Ver demo", "en": "View demo" },
+          "label": {
+            "es": "Ver demo",
+            "en": "View demo"
+          },
           "url": "https://hackathon2026-tau-sage.vercel.app"
         },
         {
-          "label": { "es": "Ver código", "en": "View code" },
+          "label": {
+            "es": "Ver código",
+            "en": "View code"
+          },
           "url": "https://github.com/S4m17-pro/Hackathon2026"
         }
       ],
@@ -371,19 +572,44 @@
       "id": "bootcamp-desarrollo-web",
       "title": "Bootcamp de desarrollo web",
       "kind": "bootcamp",
-      "date": { "es": "Por confirmar", "en": "To confirm" },
-      "organizer": { "es": "Bootcamp de desarrollo web", "en": "Web development bootcamp" },
-      "location": { "es": "Por confirmar", "en": "To confirm" },
-      "participation": { "es": "Estudiante", "en": "Student" },
+      "date": {
+        "es": "Por confirmar",
+        "en": "To confirm"
+      },
+      "organizer": {
+        "es": "Bootcamp de desarrollo web",
+        "en": "Web development bootcamp"
+      },
+      "location": {
+        "es": "Por confirmar",
+        "en": "To confirm"
+      },
+      "participation": {
+        "es": "Estudiante",
+        "en": "Student"
+      },
       "summary": {
         "es": "Formación práctica en desarrollo web. Sustituye este texto por lo que realmente aprendiste.",
         "en": "Hands-on web development training. Replace this text with what you actually learned."
       },
       "learnings": {
-        "es": ["HTML y CSS", "JavaScript", "React"],
-        "en": ["HTML and CSS", "JavaScript", "React"]
+        "es": [
+          "HTML y CSS",
+          "JavaScript",
+          "React"
+        ],
+        "en": [
+          "HTML and CSS",
+          "JavaScript",
+          "React"
+        ]
       },
-      "tags": ["HTML", "CSS", "JavaScript", "React"],
+      "tags": [
+        "HTML",
+        "CSS",
+        "JavaScript",
+        "React"
+      ],
       "links": [],
       "accent": "cyan"
     },
@@ -391,19 +617,40 @@
       "id": "conferencia-tecnologia",
       "title": "Conferencia de tecnología",
       "kind": "conference",
-      "date": { "es": "Por confirmar", "en": "To confirm" },
-      "organizer": { "es": "Conferencia de tecnología", "en": "Technology conference" },
-      "location": { "es": "Por confirmar", "en": "To confirm" },
-      "participation": { "es": "Asistente", "en": "Attendee" },
+      "date": {
+        "es": "Por confirmar",
+        "en": "To confirm"
+      },
+      "organizer": {
+        "es": "Conferencia de tecnología",
+        "en": "Technology conference"
+      },
+      "location": {
+        "es": "Por confirmar",
+        "en": "To confirm"
+      },
+      "participation": {
+        "es": "Asistente",
+        "en": "Attendee"
+      },
       "summary": {
         "es": "Charlas y talleres sobre desarrollo de software. Añade el nombre real y las charlas que te interesaron.",
         "en": "Talks and workshops about software development. Add the real name and the talks you found useful."
       },
       "learnings": {
-        "es": ["Arquitectura de software", "Buenas prácticas"],
-        "en": ["Software architecture", "Best practices"]
+        "es": [
+          "Arquitectura de software",
+          "Buenas prácticas"
+        ],
+        "en": [
+          "Software architecture",
+          "Best practices"
+        ]
       },
-      "tags": ["Web", "Software"],
+      "tags": [
+        "Web",
+        "Software"
+      ],
       "links": [],
       "accent": "violet"
     }
@@ -429,13 +676,28 @@
         "en": "Web master of the IEEE Student Branch at Universidad Libre Barranquilla during 2026 and semester 2027-1."
       },
       "responsibilities": {
-        "es": ["Mantenimiento del sitio web", "Actualización de contenidos", "Soporte a la difusión de actividades"],
-        "en": ["Website maintenance", "Content updates", "Support for activity outreach"]
+        "es": [
+          "Mantenimiento del sitio web",
+          "Actualización de contenidos",
+          "Soporte a la difusión de actividades"
+        ],
+        "en": [
+          "Website maintenance",
+          "Content updates",
+          "Support for activity outreach"
+        ]
       },
-      "tags": ["IEEE", "Student Branch", "Sitio web"],
+      "tags": [
+        "IEEE",
+        "Student Branch",
+        "Sitio web"
+      ],
       "links": [
         {
-          "label": { "es": "Ver sitio oficial", "en": "Visit official site" },
+          "label": {
+            "es": "Ver sitio oficial",
+            "en": "Visit official site"
+          },
           "url": "https://edu.ieee.org/co-unilibre-barranquilla/ieee-universidad-libre-barranquilla/"
         }
       ],

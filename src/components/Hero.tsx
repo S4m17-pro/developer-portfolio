@@ -4,6 +4,7 @@ import { site } from '../data/site'
 import { useSiteCopy } from '../i18n/I18nContext'
 import { AnimatedText, fadeUp } from './Motion'
 import { Reveal, ScrollCue } from './Reveal'
+import { Typewriter } from './Typewriter'
 
 const copyVariants: Variants = {
   hidden: {},
@@ -11,7 +12,7 @@ const copyVariants: Variants = {
 }
 
 export function Hero() {
-  const { t, role } = useSiteCopy()
+  const { t, role, lang } = useSiteCopy()
 
   return (
     <section className="hero section-wrap" id="home" aria-labelledby="hero-title">
@@ -24,7 +25,9 @@ export function Hero() {
           <AnimatedText text={t('heroTitleB')} className="gradient-text" delay={0.2} />
         </h1>
         <m.p className="hero-intro" variants={fadeUp}>{t('heroIntro')}</m.p>
-        <m.p className="hero-role mono" variants={fadeUp}>{role}</m.p>
+        <m.div className="hero-role mono" variants={fadeUp}>
+          <Typewriter key={lang} words={[role, t('heroTyping2'), t('heroTyping3')]} />
+        </m.div>
         <m.div className="hero-actions" variants={fadeUp}>
           <a className="button-primary" href="#work">{t('exploreWork')}<ArrowUpRight size={16} aria-hidden="true" /></a>
           <a className="text-link" href={site.github} target="_blank" rel="noreferrer noopener">{t('githubLabel')} <ArrowUpRight size={14} aria-hidden="true" /></a>

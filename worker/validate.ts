@@ -27,6 +27,8 @@ const requiredTranslationKeys = [
   'heroTitleB',
   'heroIntro',
   'exploreWork',
+  'heroTyping2',
+  'heroTyping3',
   'heroMeta',
   'scrollHint',
   'heroArtLabel',

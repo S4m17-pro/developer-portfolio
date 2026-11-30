@@ -307,8 +307,8 @@
     {
       "id": "hackathon-2026",
       "title": "Hackathon 2026",
-      "featured": false,
-      "categories": [],
+      "featured": true,
+      "categories": ["featured"],
       "origin": "hackathon",
       "type": { "es": "Proyecto de hackathon", "en": "Hackathon project" },
       "role": { "es": "Hackathon · rol por confirmar", "en": "Hackathon · role to confirm" },

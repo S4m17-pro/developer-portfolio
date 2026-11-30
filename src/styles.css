@@ -1370,7 +1370,7 @@ body {
   display: flex;
   flex-direction: column;
   gap: 12px;
-  width: min(580px, calc(100vw - 32px));
+  width: min(720px, calc(100vw - 32px));
   padding: 18px;
   overflow: hidden;
   border: 1px solid var(--color-line);
@@ -1488,6 +1488,8 @@ body {
   color: var(--color-dim);
   font-size: 10px;
   letter-spacing: 0.1em;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
 }
 
 .admin-textarea {
@@ -1563,20 +1565,23 @@ body {
   font-size: 12px;
   font-weight: 700;
   letter-spacing: 0.02em;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
 }
 
 .admin-card-body {
   display: grid;
   gap: 12px;
+  min-width: 0;
   padding: 12px;
 }
 
 .admin-project > summary,
 .admin-translation-group > summary {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: start;
+  gap: 4px;
   padding: 11px 12px;
   cursor: pointer;
   list-style: none;
@@ -1589,13 +1594,20 @@ body {
 
 .admin-project > summary strong,
 .admin-translation-group > summary strong {
+  min-width: 0;
   font-size: 12px;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
 }
 
 .admin-project > summary span,
 .admin-translation-group > summary span {
+  justify-self: start;
+  max-width: 100%;
   color: var(--color-dim);
   font-size: 10px;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
 }
 
 .admin-project > summary:hover,
@@ -1603,8 +1615,9 @@ body {
 
 .admin-grid-2 {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr));
   gap: 10px;
+  min-width: 0;
 }
 
 .admin-field,
@@ -1623,6 +1636,8 @@ body {
   color: var(--color-lime);
   font-size: 11px;
   font-weight: 700;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
 }
 
 .admin-field input,
@@ -1709,6 +1724,7 @@ body {
 .admin-nested {
   display: grid;
   gap: 10px;
+  min-width: 0;
   padding: 10px;
   border: 1px dashed var(--color-line);
   border-radius: 10px;
@@ -1724,6 +1740,7 @@ body {
 .admin-translation {
   display: grid;
   gap: 8px;
+  min-width: 0;
   padding: 10px;
   border: 1px solid var(--color-line);
   border-radius: 10px;

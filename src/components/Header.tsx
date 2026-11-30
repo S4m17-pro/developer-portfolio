@@ -9,6 +9,7 @@ const navigation: { href: string; key: TranslationKey }[] = [
   { href: '#about', key: 'navAbout' },
   { href: '#work', key: 'navWork' },
   { href: '#events', key: 'navEvents' },
+  { href: '#roles', key: 'navRoles' },
   { href: '#contact', key: 'navContact' },
 ]
 

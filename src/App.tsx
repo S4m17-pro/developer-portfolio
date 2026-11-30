@@ -7,6 +7,7 @@ import { Footer } from './components/Footer'
 import { Header } from './components/Header'
 import { Hero } from './components/Hero'
 import { Projects } from './components/Projects'
+import { Roles } from './components/Roles'
 import { useI18n } from './i18n/I18nContext'
 
 const AdminEditor = lazy(() => import('./admin/AdminEditor').then((module) => ({ default: module.AdminEditor })))
@@ -25,6 +26,7 @@ export default function App() {
         <About />
         <Projects />
         <Events />
+        <Roles />
         <Contact />
       </main>
       <Footer />

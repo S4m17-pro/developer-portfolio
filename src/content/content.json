@@ -408,6 +408,47 @@
       "accent": "violet"
     }
   ],
+  "roles": [
+    {
+      "id": "ieee-webmaster",
+      "title": "Web master",
+      "organization": {
+        "es": "IEEE Student Branch · Universidad Libre Barranquilla",
+        "en": "IEEE Student Branch · Universidad Libre Barranquilla"
+      },
+      "period": {
+        "es": "2026 · Semestre 2027-1",
+        "en": "2026 · Semester 2027-1"
+      },
+      "location": {
+        "es": "Barranquilla, Colombia",
+        "en": "Barranquilla, Colombia"
+      },
+      "summary": {
+        "es": "Responsable del sitio web de la Student Branch IEEE de la Universidad Libre Barranquilla durante 2026 y el semestre 2027-1.",
+        "en": "Web master of the IEEE Student Branch at Universidad Libre Barranquilla during 2026 and semester 2027-1."
+      },
+      "responsibilities": {
+        "es": ["Mantenimiento del sitio web", "Actualización de contenidos", "Soporte a la difusión de actividades"],
+        "en": ["Website maintenance", "Content updates", "Support for activity outreach"]
+      },
+      "tags": ["IEEE", "Student Branch", "Sitio web"],
+      "links": [
+        {
+          "label": { "es": "Ver sitio oficial", "en": "Visit official site" },
+          "url": "https://edu.ieee.org/co-unilibre-barranquilla/ieee-universidad-libre-barranquilla/"
+        }
+      ],
+      "media": {
+        "kind": "placeholder",
+        "alt": {
+          "es": "Espacio reservado para la captura de la página principal de la Student Branch IEEE Universidad Libre Barranquilla",
+          "en": "Space reserved for a screenshot of the IEEE Student Branch Universidad Libre Barranquilla homepage"
+        }
+      },
+      "accent": "lime"
+    }
+  ],
   "translations": {
     "es": {
       "documentTitle": "Samuel — Desarrollador de software",
@@ -421,6 +462,7 @@
       "navAbout": "Sobre mí",
       "navWork": "Proyectos",
       "navEvents": "Eventos",
+      "navRoles": "Liderazgo",
       "navContact": "Contacto",
       "openMenu": "Abrir menú de navegación",
       "closeMenu": "Cerrar menú de navegación",
@@ -479,7 +521,16 @@
       "eventParticipationLabel": "Participación",
       "learningsLabel": "Aprendizajes",
       "eventEmptyState": "Aún no hay eventos en esta categoría.",
-      "contactLabel": "04 — CONTACTO",
+      "rolesLabel": "04 — LIDERAZGO",
+      "rolesTitleA": "Un rol asumido.",
+      "rolesTitleB": "Un sitio en marcha.",
+      "rolesIntro": "Responsabilidades fuera de los proyectos académicos, con su espacio para evidencia.",
+      "rolePeriodLabel": "Periodo",
+      "roleOrganizationLabel": "Organización",
+      "roleLocationLabel": "Lugar",
+      "responsibilitiesLabel": "Responsabilidades",
+      "roleEvidenceLabel": "Evidencia del sitio",
+      "contactLabel": "05 — CONTACTO",
       "contactTitleA": "¿Construimos algo",
       "contactTitleB": "bueno juntos?",
       "contactText": "Mi canal confirmado es el perfil de GitHub. Puedes añadir correo, LinkedIn, ubicación y CV cuando lo desees.",
@@ -506,6 +557,7 @@
       "navAbout": "About",
       "navWork": "Projects",
       "navEvents": "Events",
+      "navRoles": "Leadership",
       "navContact": "Contact",
       "openMenu": "Open navigation menu",
       "closeMenu": "Close navigation menu",
@@ -564,7 +616,16 @@
       "eventParticipationLabel": "Participation",
       "learningsLabel": "Learnings",
       "eventEmptyState": "No events in this category yet.",
-      "contactLabel": "04 — CONTACT",
+      "rolesLabel": "04 — LEADERSHIP",
+      "rolesTitleA": "A role taken on.",
+      "rolesTitleB": "A site kept alive.",
+      "rolesIntro": "Responsibilities beyond academic projects, with a dedicated space for evidence.",
+      "rolePeriodLabel": "Period",
+      "roleOrganizationLabel": "Organization",
+      "roleLocationLabel": "Location",
+      "responsibilitiesLabel": "Responsibilities",
+      "roleEvidenceLabel": "Site evidence",
+      "contactLabel": "05 — CONTACT",
       "contactTitleA": "Shall we build",
       "contactTitleB": "something good?",
       "contactText": "My confirmed channel is my GitHub profile. You can add email, LinkedIn, location, and CV whenever you are ready.",

@@ -67,6 +67,20 @@ export interface PortfolioEvent {
   accent: 'lime' | 'cyan' | 'violet'
 }
 
+export interface PortfolioRole {
+  id: string
+  title: string
+  organization: Localized
+  period: Localized
+  location: Localized
+  summary: Localized
+  responsibilities: LocalizedList
+  tags: string[]
+  links: ProjectLink[]
+  media: ProjectMedia
+  accent: 'lime' | 'cyan' | 'violet'
+}
+
 export interface Site {
   brand: string
   brandMark: string
@@ -91,6 +105,7 @@ export interface PortfolioContent {
   site: Site
   projects: Project[]
   events: PortfolioEvent[]
+  roles: PortfolioRole[]
   translations: Record<Lang, Record<string, string>>
 }
 

@@ -1,19 +1,26 @@
 import { ArrowUpRight } from 'lucide-react'
-import { localize, type Project } from '../data/types'
+import { localize, type ProjectMedia } from '../data/types'
 import { useI18n } from '../i18n/I18nContext'
 import { mediaSrcSet, mediaUrl } from '../lib/cloudinary'
 
-export function ProjectVisual({ project, compact = false }: { project: Project; compact?: boolean }) {
+type VisualItem = {
+  id: string
+  title: string
+  accent: 'lime' | 'cyan' | 'violet'
+  media: ProjectMedia
+}
+
+export function ProjectVisual({ item, compact = false }: { item: VisualItem; compact?: boolean }) {
   const { lang, t } = useI18n()
-  const { media } = project
+  const { media } = item
   const imageUrl = media.kind === 'image' ? mediaUrl(media.src) : ''
   const videoUrl = media.kind === 'video' ? mediaUrl(media.src, 'video') : ''
   const posterUrl = media.kind === 'video' ? mediaUrl(media.poster) : ''
 
   return (
     <div
-      className={`project-visual ${compact ? 'is-compact' : ''} ${compact ? '' : 'shine'} accent-${project.accent}`}
-      data-art={project.id}
+      className={`project-visual ${compact ? 'is-compact' : ''} ${compact ? '' : 'shine'} accent-${item.accent}`}
+      data-art={item.id}
     >
       {media.kind === 'image' && imageUrl ? (
         <img
@@ -50,7 +57,7 @@ export function ProjectVisual({ project, compact = false }: { project: Project; 
         <>
           <div className="placeholder-art" aria-hidden="true">
             <div className="placeholder-window">
-              <span className="placeholder-glyph">{project.title.charAt(0)}</span>
+              <span className="placeholder-glyph">{item.title.charAt(0)}</span>
               <span className="placeholder-bars"><i /><i /><i /></span>
             </div>
           </div>

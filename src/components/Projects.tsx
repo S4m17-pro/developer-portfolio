@@ -39,7 +39,7 @@ function FeaturedProject({ project, index }: { project: Project; index: number }
 
   return (
     <m.article className="featured-project" variants={itemVariants}>
-      <ProjectVisual project={project} />
+      <ProjectVisual item={project} />
       <div className="featured-copy">
         <p className="project-kicker mono">
           <span>{String(index + 1).padStart(2, '0')}</span>
@@ -65,7 +65,7 @@ function OtherProject({ project, index }: { project: Project; index: number }) {
   return (
     <m.li className="other-project" variants={itemVariants}>
       <span className="other-index mono">{String(index + 1).padStart(2, '0')}</span>
-      <ProjectVisual project={project} compact />
+      <ProjectVisual item={project} compact />
       <div className="other-copy">
         <div className="other-title-line">
           <h3>{project.title}</h3>

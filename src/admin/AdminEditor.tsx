@@ -5,6 +5,7 @@ import type {
   LocalizedList,
   PortfolioContent,
   PortfolioEvent,
+  PortfolioRole,
   Project,
   ProjectCategory,
   ProjectMedia,
@@ -14,7 +15,7 @@ import type {
 const workerUrl = import.meta.env.VITE_ADMIN_WORKER_URL?.replace(/\/$/, '')
 const homeUrl = import.meta.env.BASE_URL || '/'
 
-type SectionId = 'site' | 'projects' | 'events' | 'translations'
+type SectionId = 'site' | 'projects' | 'events' | 'roles' | 'translations'
 type Status = { kind: 'idle' | 'loading' | 'success' | 'error'; message: string }
 
 const projectCategories: ProjectCategory[] = ['featured', 'contribution', 'academic']
@@ -141,6 +142,21 @@ const translationGroups: { title: string; keys: string[] }[] = [
     ],
   },
   {
+    title: 'Liderazgo',
+    keys: [
+      'navRoles',
+      'rolesLabel',
+      'rolesTitleA',
+      'rolesTitleB',
+      'rolesIntro',
+      'rolePeriodLabel',
+      'roleOrganizationLabel',
+      'roleLocationLabel',
+      'responsibilitiesLabel',
+      'roleEvidenceLabel',
+    ],
+  },
+  {
     title: 'Contacto',
     keys: [
       'contactLabel',
@@ -166,6 +182,7 @@ const sections: { id: SectionId; label: string }[] = [
   { id: 'site', label: 'Perfil' },
   { id: 'projects', label: 'Proyectos' },
   { id: 'events', label: 'Eventos' },
+  { id: 'roles', label: 'Liderazgo' },
   { id: 'translations', label: 'Textos' },
 ]
 
@@ -230,6 +247,22 @@ function createEvent(): PortfolioEvent {
     learnings: { es: [], en: [] },
     tags: [],
     links: [],
+    accent: 'lime',
+  }
+}
+
+function createRole(): PortfolioRole {
+  return {
+    id: `rol-${Date.now()}`,
+    title: 'Nuevo rol',
+    organization: { es: '', en: '' },
+    period: { es: '', en: '' },
+    location: { es: '', en: '' },
+    summary: { es: '', en: '' },
+    responsibilities: { es: [], en: [] },
+    tags: [],
+    links: [],
+    media: { kind: 'placeholder', alt: { es: '', en: '' } },
     accent: 'lime',
   }
 }
@@ -661,6 +694,131 @@ function EventEditor({ event, index, total, onChange, onMove, onRemove }: EventE
   )
 }
 
+type RoleEditorProps = {
+  role: PortfolioRole
+  index: number
+  total: number
+  onChange: (role: PortfolioRole) => void
+  onMove: (delta: number) => void
+  onRemove: () => void
+}
+
+function RoleEditor({ role, index, total, onChange, onMove, onRemove }: RoleEditorProps) {
+  function update(change: (draft: PortfolioRole) => void) {
+    const draft = clone(role)
+    change(draft)
+    onChange(draft)
+  }
+
+  return (
+    <details className="admin-card admin-project" open={index === 0}>
+      <summary>
+        <strong>{role.title || 'Sin título'}</strong>
+        <span className="mono">{role.id}</span>
+      </summary>
+      <div className="admin-card-body">
+        <div className="admin-row admin-row-tools">
+          <button type="button" disabled={index === 0} onClick={() => onMove(-1)}>↑ Subir</button>
+          <button type="button" disabled={index === total - 1} onClick={() => onMove(1)}>↓ Bajar</button>
+          <button type="button" className="admin-danger" onClick={onRemove}>Eliminar</button>
+        </div>
+
+        <div className="admin-grid-2">
+          <Field label="Título" value={role.title} onChange={(title) => update((draft) => { draft.title = title })} />
+          <Field label="ID" value={role.id} onChange={(id) => update((draft) => { draft.id = id })} hint="Identificador único; no tiene espacios." />
+        </div>
+
+        <SelectField
+          label="Color"
+          value={role.accent}
+          options={accents}
+          onChange={(accent) => update((draft) => { draft.accent = accent })}
+        />
+
+        <LocalizedField label="Organización" value={role.organization} onChange={(organization) => update((draft) => { draft.organization = organization })} />
+        <LocalizedField label="Periodo" value={role.period} onChange={(period) => update((draft) => { draft.period = period })} />
+        <LocalizedField label="Lugar" value={role.location} onChange={(location) => update((draft) => { draft.location = location })} />
+        <LocalizedField label="Resumen" value={role.summary} multiline onChange={(summary) => update((draft) => { draft.summary = summary })} />
+
+        <LocalizedListField
+          label="Responsabilidades"
+          value={role.responsibilities}
+          onChange={(responsibilities) => update((draft) => { draft.responsibilities = responsibilities })}
+        />
+        <LinesField label="Etiquetas" items={role.tags} onChange={(tags) => update((draft) => { draft.tags = tags })} />
+
+        <div className="admin-localized">
+          <span className="admin-sublabel">Enlaces</span>
+          {role.links.map((link, linkIndex) => (
+            <div className="admin-nested" key={linkIndex}>
+              <LocalizedField
+                label="Texto del enlace"
+                value={link.label}
+                onChange={(label) => update((draft) => { draft.links[linkIndex].label = label })}
+              />
+              <Field
+                label="URL"
+                value={link.url}
+                placeholder="https://..."
+                onChange={(url) => update((draft) => { draft.links[linkIndex].url = url })}
+              />
+              <button
+                type="button"
+                className="admin-danger"
+                onClick={() => update((draft) => { draft.links.splice(linkIndex, 1) })}
+              >
+                Quitar enlace
+              </button>
+            </div>
+          ))}
+          <button
+            type="button"
+            className="admin-secondary"
+            onClick={() => update((draft) => { draft.links.push({ label: { es: '', en: '' }, url: '' }) })}
+          >
+            + Añadir enlace
+          </button>
+        </div>
+
+        <div className="admin-localized">
+          <span className="admin-sublabel">Imagen o video</span>
+          <SelectField
+            label="Tipo"
+            value={role.media.kind}
+            options={mediaKinds}
+            format={(value) => value === 'placeholder' ? 'Sin imagen todavía' : value === 'image' ? 'Imagen' : 'Video'}
+            onChange={(kind) => update((draft) => { draft.media.kind = kind })}
+          />
+          {role.media.kind !== 'placeholder' && (
+            <>
+              <Field
+                label="URL del archivo"
+                value={role.media.src ?? ''}
+                placeholder="URL pública de Cloudinary"
+                onChange={(src) => update((draft) => { draft.media.src = src })}
+              />
+              {role.media.kind === 'video' && (
+                <Field
+                  label="URL de la portada"
+                  value={role.media.poster ?? ''}
+                  placeholder="URL pública de Cloudinary"
+                  onChange={(poster) => update((draft) => { draft.media.poster = poster })}
+                />
+              )}
+            </>
+          )}
+          <LocalizedField
+            label="Texto alternativo"
+            value={role.media.alt}
+            multiline
+            onChange={(alt) => update((draft) => { draft.media.alt = alt })}
+          />
+        </div>
+      </div>
+    </details>
+  )
+}
+
 export function AdminEditor() {
   const [content, setContent] = useState<PortfolioContent | null>(null)
   const [savedContent, setSavedContent] = useState('')
@@ -936,6 +1094,33 @@ export function AdminEditor() {
                   />
                 ))}
                 {content.events.length === 0 && <p className="admin-note">No hay eventos. Añade el primero.</p>}
+              </>
+            )}
+
+            {section === 'roles' && (
+              <>
+                <div className="admin-row admin-row-tools">
+                  <button type="button" className="admin-secondary" onClick={() => mutate((draft) => { draft.roles.push(createRole()) })}>
+                    + Añadir rol
+                  </button>
+                </div>
+                {content.roles.map((role, index) => (
+                  <RoleEditor
+                    key={`${role.id}-${index}`}
+                    role={role}
+                    index={index}
+                    total={content.roles.length}
+                    onChange={(next) => mutate((draft) => { draft.roles[index] = next })}
+                    onMove={(delta) => mutate((draft) => {
+                      const target = index + delta
+                      if (target < 0 || target >= draft.roles.length) return
+                      const [moved] = draft.roles.splice(index, 1)
+                      if (moved) draft.roles.splice(target, 0, moved)
+                    })}
+                    onRemove={() => mutate((draft) => { draft.roles.splice(index, 1) })}
+                  />
+                ))}
+                {content.roles.length === 0 && <p className="admin-note">No hay roles. Añade el primero.</p>}
               </>
             )}
 

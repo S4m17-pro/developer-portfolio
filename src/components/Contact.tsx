@@ -1,6 +1,7 @@
 import { ArrowUpRight, Briefcase, FileText, Mail, MapPin } from 'lucide-react'
 import { site } from '../data/site'
 import { useI18n } from '../i18n/I18nContext'
+import { AnimatedText } from './Motion'
 import { Reveal } from './Reveal'
 
 export function Contact() {
@@ -17,9 +18,9 @@ export function Contact() {
     <section className="section-wrap contact-section" id="contact" aria-labelledby="contact-title">
       <Reveal>
         <p className="eyebrow"><span className="eyebrow-line" aria-hidden="true" /><span>{t('contactLabel')}</span></p>
-        <div className="contact-panel">
+        <div className="contact-panel shine">
           <div>
-            <h2 id="contact-title"><span>{t('contactTitleA')}</span><span className="gradient-text">{t('contactTitleB')}</span></h2>
+            <h2 id="contact-title"><AnimatedText text={t('contactTitleA')} inView /><AnimatedText text={t('contactTitleB')} className="gradient-text" inView /></h2>
             <p className="contact-text">{t('contactText')}</p>
           </div>
           <a className="contact-cta" href={site.github} target="_blank" rel="noreferrer noopener">

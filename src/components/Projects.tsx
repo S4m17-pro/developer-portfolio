@@ -1,9 +1,11 @@
 import { useState } from 'react'
+import { AnimatePresence, LayoutGroup, m, useReducedMotion } from 'framer-motion'
 import { ArrowUpRight } from 'lucide-react'
 import { projects } from '../data/projects'
 import { localize, type Project, type ProjectCategory } from '../data/types'
 import { useI18n } from '../i18n/I18nContext'
 import type { TranslationKey } from '../i18n/translations'
+import { AnimatedText, itemVariants, listVariants, NumberTicker } from './Motion'
 import { ProjectVisual } from './ProjectVisual'
 import { Reveal } from './Reveal'
 
@@ -36,7 +38,7 @@ function FeaturedProject({ project, index }: { project: Project; index: number }
   const { lang, t } = useI18n()
 
   return (
-    <article className="featured-project">
+    <m.article className="featured-project" variants={itemVariants}>
       <ProjectVisual project={project} />
       <div className="featured-copy">
         <p className="project-kicker mono">
@@ -53,7 +55,7 @@ function FeaturedProject({ project, index }: { project: Project; index: number }
           <span className="project-scope mono">{t('scopeLabel')}: {localize(project.role, lang)}</span>
         </div>
       </div>
-    </article>
+    </m.article>
   )
 }
 
@@ -61,7 +63,7 @@ function OtherProject({ project, index }: { project: Project; index: number }) {
   const { lang, t } = useI18n()
 
   return (
-    <li className="other-project">
+    <m.li className="other-project" variants={itemVariants}>
       <span className="other-index mono">{String(index + 1).padStart(2, '0')}</span>
       <ProjectVisual project={project} compact />
       <div className="other-copy">
@@ -75,13 +77,14 @@ function OtherProject({ project, index }: { project: Project; index: number }) {
         {project.note && <p className="other-note">{localize(project.note, lang)}</p>}
       </div>
       <div className="other-actions"><ProjectLinks project={project} /></div>
-    </li>
+    </m.li>
   )
 }
 
 export function Projects() {
   const { t } = useI18n()
   const [filter, setFilter] = useState<Filter>('all')
+  const reduceMotion = useReducedMotion()
 
   const visible = projects.filter((project) => filter === 'all' || project.categories.includes(filter))
   const featured = visible.filter((project) => project.featured)
@@ -91,49 +94,67 @@ export function Projects() {
     ? projects.length
     : projects.filter((project) => project.categories.includes(id)).length
 
+  const resultsProps = reduceMotion
+    ? { initial: false as const }
+    : { variants: listVariants, initial: 'hidden' as const, animate: 'show' as const, exit: { opacity: 0, y: -8 } }
+
   return (
     <section className="section-wrap work-section" id="work" aria-labelledby="work-title">
       <Reveal>
         <p className="eyebrow"><span className="eyebrow-line" aria-hidden="true" /><span>{t('workLabel')}</span></p>
         <div className="work-heading-row">
-          <h2 id="work-title"><span>{t('workTitleA')}</span> <span className="muted-title">{t('workTitleB')}</span></h2>
+          <h2 id="work-title"><AnimatedText text={t('workTitleA')} inView /> <AnimatedText text={t('workTitleB')} className="muted-title" inView /></h2>
           <p>{t('workIntro')}</p>
         </div>
 
-        <div className="filters" role="group" aria-label={t('filterLabel')}>
-          {filters.map((item) => (
-            <button
-              key={item.id}
-              type="button"
-              className={filter === item.id ? 'filter active' : 'filter'}
-              aria-pressed={filter === item.id}
-              onClick={() => setFilter(item.id)}
-            >
-              {t(item.key)} <span className="mono">{String(count(item.id)).padStart(2, '0')}</span>
-            </button>
-          ))}
-        </div>
+        <LayoutGroup id="portfolio-filters">
+          <div className="filters" role="group" aria-label={t('filterLabel')}>
+            {filters.map((item) => (
+              <m.button
+                key={item.id}
+                type="button"
+                className={filter === item.id ? 'filter active' : 'filter'}
+                aria-pressed={filter === item.id}
+                whileTap={{ scale: 0.97 }}
+                onClick={() => setFilter(item.id)}
+              >
+                {filter === item.id && (
+                  <m.span
+                    className="filter-pill"
+                    layoutId="filter-pill"
+                    transition={{ type: 'spring', stiffness: 420, damping: 34 }}
+                  />
+                )}
+                <span className="filter-content">{t(item.key)} <NumberTicker value={count(item.id)} /></span>
+              </m.button>
+            ))}
+          </div>
+        </LayoutGroup>
       </Reveal>
 
       {visible.length === 0 && <p className="empty-state">{t('emptyState')}</p>}
 
-      {featured.length > 0 && (
-        <div className="project-group">
-          <div className="group-heading"><h3>{t('featuredHeading')}</h3><span className="mono">{String(featured.length).padStart(2, '0')}</span></div>
-          <div className="featured-list">
-            {featured.map((project, index) => <FeaturedProject key={project.id} project={project} index={index} />)}
-          </div>
-        </div>
-      )}
+      <AnimatePresence mode="wait">
+        <m.div key={filter} className="projects-results" {...resultsProps}>
+          {featured.length > 0 && (
+            <div className="project-group">
+              <div className="group-heading"><h3>{t('featuredHeading')}</h3><NumberTicker value={featured.length} /></div>
+              <m.div className="featured-list" variants={listVariants}>
+                {featured.map((project, index) => <FeaturedProject key={project.id} project={project} index={index} />)}
+              </m.div>
+            </div>
+          )}
 
-      {others.length > 0 && (
-        <div className="project-group">
-          <div className="group-heading"><h3>{t('otherHeading')}</h3><span className="mono">{String(others.length).padStart(2, '0')}</span></div>
-          <ol className="other-list">
-            {others.map((project, index) => <OtherProject key={project.id} project={project} index={index} />)}
-          </ol>
-        </div>
-      )}
+          {others.length > 0 && (
+            <div className="project-group">
+              <div className="group-heading"><h3>{t('otherHeading')}</h3><NumberTicker value={others.length} /></div>
+              <m.ol className="other-list" variants={listVariants}>
+                {others.map((project, index) => <OtherProject key={project.id} project={project} index={index} />)}
+              </m.ol>
+            </div>
+          )}
+        </m.div>
+      </AnimatePresence>
 
       <p className="footnote mono">{t('footnote')}</p>
     </section>

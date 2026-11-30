@@ -12,7 +12,7 @@ export function ProjectVisual({ project, compact = false }: { project: Project; 
 
   return (
     <div
-      className={`project-visual ${compact ? 'is-compact' : ''} accent-${project.accent}`}
+      className={`project-visual ${compact ? 'is-compact' : ''} ${compact ? '' : 'shine'} accent-${project.accent}`}
       data-art={project.id}
     >
       {media.kind === 'image' && imageUrl ? (

@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { m, useScroll, useSpring } from 'framer-motion'
 import { Menu, X } from 'lucide-react'
 import { site } from '../data/site'
 import { useI18n, useSiteCopy } from '../i18n/I18nContext'
@@ -12,6 +13,7 @@ const navigation: { href: string; key: TranslationKey }[] = [
 
 function LanguageSwitch({ mobile = false }: { mobile?: boolean }) {
   const { lang, setLang, t } = useI18n()
+  const pillId = mobile ? 'lang-pill-mobile' : 'lang-pill-desktop'
 
   return (
     <div className={`language-switch ${mobile ? 'w-full justify-between' : ''}`} role="group" aria-label={t('languageLabel')}>
@@ -23,7 +25,14 @@ function LanguageSwitch({ mobile = false }: { mobile?: boolean }) {
           aria-pressed={lang === code}
           className={lang === code ? 'active' : ''}
         >
-          <span aria-hidden="true">{code.toUpperCase()}</span>
+          {lang === code && (
+            <m.span
+              className="lang-pill"
+              layoutId={pillId}
+              transition={{ type: 'spring', stiffness: 420, damping: 32 }}
+            />
+          )}
+          <span className="lang-content" aria-hidden="true">{code.toUpperCase()}</span>
           <span className="sr-only">{code === 'es' ? t('switchToSpanish') : t('switchToEnglish')}</span>
         </button>
       ))}
@@ -35,6 +44,8 @@ export function Header() {
   const { t } = useI18n()
   const { availability } = useSiteCopy()
   const [menuOpen, setMenuOpen] = useState(false)
+  const { scrollYProgress } = useScroll()
+  const progress = useSpring(scrollYProgress, { stiffness: 120, damping: 30, restDelta: 0.001 })
 
   useEffect(() => {
     if (!menuOpen) return
@@ -47,6 +58,7 @@ export function Header() {
 
   return (
     <header className="site-header">
+      <m.div className="scroll-progress" style={{ scaleX: progress }} aria-hidden="true" />
       <div className="header-inner section-wrap">
         <a href="#home" className="brand" aria-label={t('brandAria')}>
           <span className="brand-mark" aria-hidden="true">{site.brandMark}</span>
@@ -63,7 +75,10 @@ export function Header() {
           <div className="header-language"><LanguageSwitch /></div>
           {availability && (
             <a className="availability" href="#contact">
-              <span className="status-dot" aria-hidden="true" />
+              <span className="status-indicator" aria-hidden="true">
+                <span className="status-ping" />
+                <span className="status-dot" />
+              </span>
               <span>{availability}</span>
             </a>
           )}

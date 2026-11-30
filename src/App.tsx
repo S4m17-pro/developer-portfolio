@@ -1,4 +1,5 @@
 import { lazy, Suspense } from 'react'
+import { MotionConfig } from 'framer-motion'
 import { About } from './components/About'
 import { Contact } from './components/Contact'
 import { Footer } from './components/Footer'
@@ -14,7 +15,7 @@ export default function App() {
   const { t } = useI18n()
 
   return (
-    <>
+    <MotionConfig reducedMotion="user">
       <div className="noise" aria-hidden="true" />
       <a className="skip-link" href="#main">{t('skipLink')}</a>
       <Header />
@@ -30,6 +31,6 @@ export default function App() {
           <AdminEditor />
         </Suspense>
       )}
-    </>
+    </MotionConfig>
   )
 }

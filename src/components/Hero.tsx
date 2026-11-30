@@ -1,29 +1,40 @@
 import { ArrowUpRight } from 'lucide-react'
+import { m, type Variants } from 'framer-motion'
 import { site } from '../data/site'
 import { useSiteCopy } from '../i18n/I18nContext'
+import { AnimatedText, fadeUp } from './Motion'
 import { Reveal, ScrollCue } from './Reveal'
+
+const copyVariants: Variants = {
+  hidden: {},
+  show: { transition: { staggerChildren: 0.09, delayChildren: 0.05 } },
+}
 
 export function Hero() {
   const { t, role } = useSiteCopy()
 
   return (
     <section className="hero section-wrap" id="home" aria-labelledby="hero-title">
-      <div className="hero-copy">
-        <p className="eyebrow"><span className="eyebrow-line" aria-hidden="true" /><span>{t('heroEyebrow')}</span></p>
+      <m.div className="hero-copy" variants={copyVariants} initial="hidden" animate="show">
+        <m.p className="eyebrow" variants={fadeUp}>
+          <span className="eyebrow-line" aria-hidden="true" /><span>{t('heroEyebrow')}</span>
+        </m.p>
         <h1 id="hero-title">
-          <span>{t('heroTitleA')}</span>
-          <span className="gradient-text">{t('heroTitleB')}</span>
+          <AnimatedText text={t('heroTitleA')} delay={0.08} />
+          <AnimatedText text={t('heroTitleB')} className="gradient-text" delay={0.2} />
         </h1>
-        <p className="hero-intro">{t('heroIntro')}</p>
-        <p className="hero-role mono">{role}</p>
-        <div className="hero-actions">
+        <m.p className="hero-intro" variants={fadeUp}>{t('heroIntro')}</m.p>
+        <m.p className="hero-role mono" variants={fadeUp}>{role}</m.p>
+        <m.div className="hero-actions" variants={fadeUp}>
           <a className="button-primary" href="#work">{t('exploreWork')}<ArrowUpRight size={16} aria-hidden="true" /></a>
           <a className="text-link" href={site.github} target="_blank" rel="noreferrer noopener">{t('githubLabel')} <ArrowUpRight size={14} aria-hidden="true" /></a>
-        </div>
-        <div className="hero-meta"><span className="mono">01 / 04</span><span className="meta-rule" aria-hidden="true" /><span className="mono">{t('heroMeta')}</span></div>
-      </div>
+        </m.div>
+        <m.div className="hero-meta" variants={fadeUp}>
+          <span className="mono">01 / 04</span><span className="meta-rule" aria-hidden="true" /><span className="mono">{t('heroMeta')}</span>
+        </m.div>
+      </m.div>
 
-      <Reveal className="hero-art" >
+      <Reveal className="hero-art">
         <div className="art-orbit orbit-one" aria-hidden="true" />
         <div className="art-orbit orbit-two" aria-hidden="true" />
         <div className="art-orbit orbit-three" aria-hidden="true" />

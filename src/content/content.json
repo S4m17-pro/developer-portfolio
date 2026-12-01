@@ -19,10 +19,10 @@
     "github": "https://github.com/S4m17-pro",
     "availability": null,
     "contact": {
-      "email": "",
-      "linkedin": "",
+      "email": "leonsamudavid@gmail.com",
+      "linkedin": "https://www.linkedin.com/in/samuel-david-le%C3%B3n-6a623925a",
       "cv": "",
-      "location": ""
+      "location": "Barranquilla, Atlántico"
     },
     "cloudinary": {
       "cloudName": "vv9qpxwb"
@@ -37,7 +37,8 @@
           "TypeScript",
           "JavaScript",
           "Java",
-          "Python"
+          "Python",
+          "C#"
         ]
       },
       {
@@ -49,7 +50,8 @@
           "React",
           "Next.js",
           "Nest.js",
-          "Tailwind CSS"
+          "Tailwind CSS",
+          "Jinja"
         ]
       },
       {
@@ -59,8 +61,13 @@
         },
         "items": [
           "PostgreSQL",
-          "Prisma",
-          "Git"
+          "MySQL",
+          "AppWrite",
+          "Supabase",
+          "DrizzleORM",
+          "PrismaORM",
+          "Git",
+          "GitLab"
         ]
       }
     ]

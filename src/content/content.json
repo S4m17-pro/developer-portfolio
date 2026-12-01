@@ -650,11 +650,11 @@
     },
     {
       "id": "conferencia-tecnologia",
-      "title": "Conferencia de tecnología",
+      "title": "TechCaribe Fest",
       "kind": "conference",
       "date": {
-        "es": "Por confirmar",
-        "en": "To confirm"
+        "es": "8/08/2026",
+        "en": "8/08/2026"
       },
       "organizer": {
         "es": "TechCaribe Fest",
@@ -665,8 +665,8 @@
         "en": "Consuegra Higgins Teather,Universidad Simón Bolivar"
       },
       "participation": {
-        "es": "Asistente",
-        "en": "Attendee"
+        "es": "Asistente y Staff",
+        "en": "Attendee and Staff"
       },
       "summary": {
         "es": "El TechCaribe Show debutó en Barranquilla con Midudev como headliner, y la Midudev TechRun cerró el fin de semana corriendo por las becas. Así se vivió la tercera edición del Fest.",
@@ -684,7 +684,9 @@
       },
       "tags": [
         "Web",
-        "Software"
+        "Software",
+        "Youtube",
+        "News"
       ],
       "links": [
         {
@@ -696,6 +698,104 @@
         }
       ],
       "accent": "violet"
+    },
+    {
+      "id": "Redcolsi",
+      "title": "XXIII Encuentro Departamental de semilleros de Investigación Redcolsi nodo Atlantico",
+      "kind": "conference",
+      "date": {
+        "es": "20/05/2026",
+        "en": "20/05/2026"
+      },
+      "organizer": {
+        "es": "Redcolsi",
+        "en": "Redcolsi"
+      },
+      "location": {
+        "es": "Universidad Libre",
+        "en": "Universidad Libre"
+      },
+      "participation": {
+        "es": "Ponente",
+        "en": "Speaker"
+      },
+      "summary": {
+        "es": "Durante la ponencia “Avances y desafíos de la inteligencia artificial en salud materna: Propuesta de un asistente basado en RAG para Colombia”, se abordó el potencial de la inteligencia artificial para fortalecer la orientación prenatal en Colombia, teniendo en cuenta las barreras de acceso a los controles médicos, la escasez de especialistas y los riesgos de desinformación generados por modelos de IA tradicionales.",
+        "en": "During the presentation “Advances and Challenges of Artificial Intelligence in Maternal Health: A Proposal for a RAG-Based Assistant for Colombia,” the potential of artificial intelligence to strengthen prenatal guidance in Colombia was discussed—taking into account barriers to accessing medical check-ups, a shortage of specialists, and the risks of misinformation posed by traditional AI models."
+      },
+      "learnings": {
+        "es": [
+          "RAG",
+          "LLM"
+        ],
+        "en": [
+          "RAG",
+          "LLM"
+        ]
+      },
+      "tags": [
+        "RAG",
+        "LLM"
+      ],
+      "links": [
+        {
+          "label": {
+            "es": "Diploma",
+            "en": "Diploma"
+          },
+          "url": "https://drive.google.com/file/d/1kx_vS6xZlgavOlMdC-5EJ1rDzKG3O3F6/view?usp=sharing"
+        }
+      ],
+      "accent": "violet"
+    },
+    {
+      "id": "UNICORSALUD",
+      "title": "Centro de Investigación, Desarrollo Tecnológico e Innovación – CIDI",
+      "kind": "conference",
+      "date": {
+        "es": "24/09/2026",
+        "en": "24/09/2026"
+      },
+      "organizer": {
+        "es": "UNICORSALUD",
+        "en": "UNICORSALUD"
+      },
+      "location": {
+        "es": "Barranquilla",
+        "en": "Barranquilla"
+      },
+      "participation": {
+        "es": "Ponente",
+        "en": "Speaker"
+      },
+      "summary": {
+        "es": "Durante la ponencia “Avances y desafíos de la inteligencia artificial en salud materna: Propuesta de un asistente basado en RAG para Colombia”, se abordó el potencial de la inteligencia artificial para fortalecer la orientación prenatal en Colombia, teniendo en cuenta las barreras de acceso a los controles médicos, la escasez de especialistas y los riesgos de desinformación generados por modelos de IA tradicionales.",
+        "en": "During the presentation “Advances and Challenges of Artificial Intelligence in Maternal Health: A Proposal for a RAG-Based Assistant for Colombia,” the potential of artificial intelligence to strengthen prenatal guidance in Colombia was discussed—taking into account barriers to accessing medical check-ups, a shortage of specialists, and the risks of misinformation posed by traditional AI models."
+      },
+      "learnings": {
+        "es": [
+          "RAG",
+          "LLM"
+        ],
+        "en": [
+          "RAG",
+          "LLM"
+        ]
+      },
+      "tags": [
+        "RAG",
+        "LLM"
+      ],
+      "links": [
+        {
+          "label": {
+            "es": "Diploma",
+            "en": "Diploma"
+          },
+          "url": "https://drive.google.com/file/d/1t4-XdPTsLeY4y0p5D9242ZLZVG0yNMCq/view?usp=sharing"
+        }
+      ],
+      "accent": "lime"
     }
   ],
   "roles": [

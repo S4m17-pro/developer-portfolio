@@ -78,6 +78,25 @@ async function sign(payload: string, secret: string): Promise<string> {
   return base64Url(new Uint8Array(signature))
 }
 
+async function createState(env: Env): Promise<string> {
+  const nonce = randomToken()
+  const issuedAt = Date.now().toString()
+  const payload = `${nonce}.${issuedAt}`
+  const signature = await sign(payload, required(env, 'SESSION_SECRET'))
+  return `${payload}.${signature}`
+}
+
+async function verifyState(state: string, env: Env): Promise<boolean> {
+  const [nonce, issuedAt, signature, ...rest] = state.split('.')
+  if (!nonce || !issuedAt || !signature || rest.length > 0) return false
+
+  const issued = Number(issuedAt)
+  if (!Number.isFinite(issued) || Date.now() - issued > 10 * 60 * 1000) return false
+
+  const expected = await sign(`${nonce}.${issuedAt}`, required(env, 'SESSION_SECRET'))
+  return signature === expected
+}
+
 function cookieValue(request: Request, name: string): string {
   const cookies = request.headers.get('Cookie') ?? ''
   for (const item of cookies.split(';')) {
@@ -109,7 +128,7 @@ function json(body: unknown, env: Env, status = 200): Response {
 function preflight(env: Env): Response {
   const headers = corsHeaders(env)
   headers.set('Access-Control-Allow-Methods', 'GET, POST, OPTIONS')
-  headers.set('Access-Control-Allow-Headers', 'Content-Type')
+  headers.set('Access-Control-Allow-Headers', 'Content-Type, Authorization')
   headers.set('Access-Control-Max-Age', '86400')
   return new Response(null, { status: 204, headers })
 }
@@ -139,8 +158,7 @@ async function createSession(data: SessionData, env: Env): Promise<string> {
   return `${payload}.${signature}`
 }
 
-async function readSession(request: Request, env: Env): Promise<SessionData | null> {
-  const raw = cookieValue(request, 'admin_session')
+async function verifySession(raw: string, env: Env): Promise<SessionData | null> {
   if (!raw) return null
 
   const [payload, signature] = raw.split('.')
@@ -156,6 +174,21 @@ async function readSession(request: Request, env: Env): Promise<SessionData | nu
   } catch {
     return null
   }
+}
+
+function bearerToken(request: Request): string {
+  const header = request.headers.get('Authorization') ?? ''
+  if (!header.startsWith('Bearer ')) return ''
+  return header.slice('Bearer '.length).trim()
+}
+
+async function readSession(request: Request, env: Env): Promise<SessionData | null> {
+  const bearer = bearerToken(request)
+  if (bearer) {
+    const fromBearer = await verifySession(bearer, env)
+    if (fromBearer) return fromBearer
+  }
+  return verifySession(cookieValue(request, 'admin_session'), env)
 }
 
 async function requireToken(request: Request, env: Env): Promise<string> {
@@ -225,9 +258,9 @@ async function writeContent(env: Env, token: string, content: unknown): Promise<
   return data.commit?.sha ?? ''
 }
 
-function startAuth(request: Request, env: Env): Response {
+async function startAuth(request: Request, env: Env): Promise<Response> {
   const url = new URL(request.url)
-  const state = randomToken()
+  const state = await createState(env)
   const authorize = new URL('https://github.com/login/oauth/authorize')
   authorize.searchParams.set('client_id', required(env, 'GITHUB_APP_CLIENT_ID'))
   authorize.searchParams.set('redirect_uri', callbackUrl(url))
@@ -238,16 +271,14 @@ function startAuth(request: Request, env: Env): Response {
     status: 302,
     headers: {
       'Location': authorize.toString(),
-      'Set-Cookie': cookieString('oauth_state', state, 600, url),
     },
   })
 }
 
 async function finishAuth(request: Request, env: Env): Promise<Response> {
   const url = new URL(request.url)
-  const expectedState = cookieValue(request, 'oauth_state')
   const state = url.searchParams.get('state') ?? ''
-  if (!expectedState || expectedState !== state) throw new HttpError('Invalid OAuth state', 400)
+  if (!state || !(await verifyState(state, env))) throw new HttpError('Invalid OAuth state', 400)
 
   const code = url.searchParams.get('code')
   if (!code) throw new HttpError('Missing OAuth code', 400)
@@ -262,8 +293,11 @@ async function finishAuth(request: Request, env: Env): Promise<Response> {
     expires: Date.now() + 8 * 60 * 60 * 1000,
   }, env)
 
+  const portfolioUrl = optional(env, 'PORTFOLIO_URL', 'https://s4m17-pro.github.io/developer-portfolio/?admin=1')
+  const location = `${portfolioUrl}${portfolioUrl.includes('#') ? '&' : '#'}session=${encodeURIComponent(session)}`
+
   const headers = new Headers()
-  headers.set('Location', optional(env, 'PORTFOLIO_URL', 'https://s4m17-pro.github.io/developer-portfolio/?admin=1'))
+  headers.set('Location', location)
   headers.append('Set-Cookie', cookieString('admin_session', session, 8 * 60 * 60, url))
   headers.append('Set-Cookie', cookieString('oauth_state', '', 0, url))
   return new Response(null, { status: 302, headers })
@@ -276,8 +310,9 @@ export default {
     const url = new URL(request.url)
 
     try {
-      if (request.method === 'GET' && url.pathname === '/auth') return startAuth(request, env)
+      if (request.method === 'GET' && url.pathname === '/auth') return await startAuth(request, env)
       if (request.method === 'GET' && url.pathname === '/callback') return await finishAuth(request, env)
+      if (request.method === 'GET' && url.pathname === '/favicon.ico') return new Response(null, { status: 204 })
 
       if (request.method === 'GET' && url.pathname === '/api/session') {
         const session = await readSession(request, env)

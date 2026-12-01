@@ -40,7 +40,7 @@ El editor está oculto y solo se monta con `?admin=1`:
 
 `https://S4m17-pro.github.io/developer-portfolio/?admin=1`
 
-Guarda directamente un commit en `main` modificando `src/content/content.json`. No usa PAT: la sesión se crea con OAuth de una GitHub App y el token se guarda solo en una cookie `HttpOnly` firmada.
+Guarda directamente un commit en `main` modificando `src/content/content.json`. No usa PAT: la sesión se crea con OAuth de una GitHub App. El `state` de OAuth va firmado con `SESSION_SECRET` (no depende de cookies, así funciona también desde otros dispositivos) y la sesión firmada se entrega al panel por el fragmento de la URL y se guarda en `sessionStorage`; además se deja una cookie `HttpOnly` como respaldo.
 
 ### 1. Crear la GitHub App
 

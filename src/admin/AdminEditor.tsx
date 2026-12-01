@@ -14,6 +14,48 @@ import type {
 
 const workerUrl = import.meta.env.VITE_ADMIN_WORKER_URL?.replace(/\/$/, '')
 const homeUrl = import.meta.env.BASE_URL || '/'
+const sessionStorageKey = 'portfolio_admin_session'
+
+let sessionToken = ''
+
+function readSessionFromHash(): string {
+  if (typeof window === 'undefined') return ''
+  const params = new URLSearchParams(window.location.hash.replace(/^#/, ''))
+  const token = params.get('session')
+  if (!token) return ''
+  window.history.replaceState(null, '', `${window.location.pathname}${window.location.search}`)
+  return token
+}
+
+function persistSessionToken(token: string) {
+  sessionToken = token
+  try {
+    window.sessionStorage.setItem(sessionStorageKey, token)
+  } catch {}
+}
+
+function clearSessionToken() {
+  sessionToken = ''
+  try {
+    window.sessionStorage.removeItem(sessionStorageKey)
+  } catch {}
+}
+
+function loadSessionToken(): string {
+  if (typeof window === 'undefined') return ''
+  const fromHash = readSessionFromHash()
+  if (fromHash) {
+    persistSessionToken(fromHash)
+    return fromHash
+  }
+  try {
+    return window.sessionStorage.getItem(sessionStorageKey) ?? ''
+  } catch {
+    return ''
+  }
+}
+
+sessionToken = loadSessionToken()
 
 type SectionId = 'site' | 'projects' | 'events' | 'roles' | 'translations'
 type Status = { kind: 'idle' | 'loading' | 'success' | 'error'; message: string }
@@ -208,12 +250,16 @@ async function api<T>(path: string, init?: RequestInit): Promise<T> {
 
   const headers = new Headers(init?.headers)
   if (init?.body && !headers.has('Content-Type')) headers.set('Content-Type', 'application/json')
+  if (sessionToken) headers.set('Authorization', `Bearer ${sessionToken}`)
 
   const response = await fetch(`${workerUrl}${path}`, {
     ...init,
     headers,
     credentials: 'include',
   })
+  if (response.status === 401) {
+    clearSessionToken()
+  }
   const payload = await response.json().catch(() => null) as { error?: string } | null
   if (!response.ok) throw new Error(payload?.error ?? `Petición fallida (${response.status})`)
   return payload as unknown as T
@@ -851,6 +897,7 @@ export function AdminEditor() {
     try {
       const session = await api<{ authenticated: boolean; login: string | null }>('/api/session')
       if (!session.authenticated) {
+        clearSessionToken()
         setStatus({ kind: 'error', message: 'Inicia sesión con GitHub para editar el contenido.' })
         return
       }
@@ -1220,3 +1267,4 @@ export function AdminEditor() {
     </aside>
   )
 }
+

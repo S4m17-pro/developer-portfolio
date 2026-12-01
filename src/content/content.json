@@ -257,11 +257,12 @@
         "en": "The link opens the backend; it does not show the frontend featured in the screenshots."
       },
       "media": {
-        "kind": "placeholder",
+        "kind": "image",
         "alt": {
           "es": "Espacio reservado para una captura del frontend de APP_REST",
           "en": "Space reserved for an APP_REST frontend screenshot"
-        }
+        },
+        "src": "https://res.cloudinary.com/vv9qpxwb/image/upload/v1796135492/Start.jpg"
       },
       "accent": "lime"
     },
@@ -334,11 +335,12 @@
         }
       ],
       "media": {
-        "kind": "placeholder",
+        "kind": "image",
         "alt": {
           "es": "Espacio reservado para el Museo Digital Interactivo",
           "en": "Space reserved for the Interactive Digital Museum"
-        }
+        },
+        "src": "https://res.cloudinary.com/vv9qpxwb/image/upload/v1796135345/imagen_2026-12-01_092903358.png"
       },
       "accent": "violet"
     },

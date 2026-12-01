@@ -211,8 +211,8 @@
         }
       ],
       "note": {
-        "es": "El repositorio compartido devolvió 404 al verificarlo; solo se enlaza el sitio público. Comprueba que el sitio siga disponible antes de publicar.",
-        "en": "The shared repository returned 404 during verification; only the live site is linked. Check that the site is still available before publishing."
+        "es": "Este Proyecto está en proceso de  entrega , sin embargo esta en Standby por motivos externos.",
+        "en": "This project is in the delivery phase; however, it is currently on hold due to external factors."
       },
       "media": {
         "kind": "placeholder",
@@ -549,12 +549,12 @@
         "en": "2026"
       },
       "organizer": {
-        "es": "Por confirmar",
-        "en": "To confirm"
+        "es": "Universidad Libre | IEEE Student Branch",
+        "en": "Universidad Libre | IEEE Student Branch"
       },
       "location": {
-        "es": "Por confirmar",
-        "en": "To confirm"
+        "es": "Universidad Libre Seccional Barranquilla",
+        "en": "Universidad Libre Seccional Barranquilla"
       },
       "participation": {
         "es": "Participante",
@@ -575,7 +575,9 @@
         ]
       },
       "tags": [
-        "React",
+        "Next.js",
+        "MySQL",
+        "PrismaORM",
         "TypeScript"
       ],
       "links": [
@@ -598,45 +600,50 @@
     },
     {
       "id": "bootcamp-desarrollo-web",
-      "title": "Bootcamp de desarrollo web",
+      "title": "Bootcamp Análisis De Datos Nivel Básico",
       "kind": "bootcamp",
       "date": {
-        "es": "Por confirmar",
-        "en": "To confirm"
+        "es": "10/12/2026",
+        "en": "10/12/2026"
       },
       "organizer": {
-        "es": "Bootcamp de desarrollo web",
-        "en": "Web development bootcamp"
+        "es": "Talento Tech MinTIC",
+        "en": "Talent Tech MinTIC"
       },
       "location": {
-        "es": "Por confirmar",
-        "en": "To confirm"
+        "es": "Barranquilla",
+        "en": "Barranquilla"
       },
       "participation": {
         "es": "Estudiante",
         "en": "Student"
       },
       "summary": {
-        "es": "Formación práctica en desarrollo web. Sustituye este texto por lo que realmente aprendiste.",
-        "en": "Hands-on web development training. Replace this text with what you actually learned."
+        "es": "Formación práctica en análisis de grandes volúmenes de datos y utilización de herramientas de apoyo como Python, PowerBI, Excel y SQL para motor de fundamentos de bases de datos.",
+        "en": "Practical training in the analysis of large volumes of data, utilizing supporting tools such as Python, Power BI, and Excel, as well as SQL for database fundamentals."
       },
       "learnings": {
         "es": [
-          "HTML y CSS",
+          "MySQL",
           "JavaScript",
-          "React"
+          "Librerias de DataSets Python",
+          "PowerBi",
+          "Excel"
         ],
         "en": [
-          "HTML and CSS",
+          "MySQL",
           "JavaScript",
-          "React"
+          "DataSets Python  Libraries (Pandas)",
+          "PowerBi",
+          "Excel"
         ]
       },
       "tags": [
-        "HTML",
-        "CSS",
+        "MySQL",
         "JavaScript",
-        "React"
+        "Python Pandas",
+        "PowerBi",
+        "Excel"
       ],
       "links": [],
       "accent": "cyan"
@@ -650,20 +657,20 @@
         "en": "To confirm"
       },
       "organizer": {
-        "es": "Conferencia de tecnología",
-        "en": "Technology conference"
+        "es": "TechCaribe Fest",
+        "en": "TechCaribe Fest"
       },
       "location": {
-        "es": "Por confirmar",
-        "en": "To confirm"
+        "es": "Teatro Consuegra Higgins,Universidad Simón Bolivar",
+        "en": "Consuegra Higgins Teather,Universidad Simón Bolivar"
       },
       "participation": {
         "es": "Asistente",
         "en": "Attendee"
       },
       "summary": {
-        "es": "Charlas y talleres sobre desarrollo de software. Añade el nombre real y las charlas que te interesaron.",
-        "en": "Talks and workshops about software development. Add the real name and the talks you found useful."
+        "es": "El TechCaribe Show debutó en Barranquilla con Midudev como headliner, y la Midudev TechRun cerró el fin de semana corriendo por las becas. Así se vivió la tercera edición del Fest.",
+        "en": "The TechCaribe Show debuted in Barranquilla with Midudev as the headliner, and the Midudev TechRun wrapped up the weekend with a run to support scholarships. That’s how the third edition of the festival unfolded."
       },
       "learnings": {
         "es": [
@@ -679,7 +686,15 @@
         "Web",
         "Software"
       ],
-      "links": [],
+      "links": [
+        {
+          "label": {
+            "es": "Evidencias",
+            "en": "Evidences"
+          },
+          "url": "https://lightroom.adobe.com/shares/ca008536f03b4eeab0dd28831eb44118"
+        }
+      ],
       "accent": "violet"
     }
   ],

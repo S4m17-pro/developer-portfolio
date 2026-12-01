@@ -158,8 +158,8 @@
       },
       "media": {
         "kind": "video",
-        "src": "",
-        "poster": "",
+        "src": "https://res.cloudinary.com/vv9qpxwb/video/upload/v1796132728/MaternityAi.mp4",
+        "poster": "https://res.cloudinary.com/vv9qpxwb/image/upload/v1796132858/MaterPortada.png",
         "alt": {
           "es": "Video de demostración del frontend de Maternity AI",
           "en": "Demo video of the Maternity AI frontend"

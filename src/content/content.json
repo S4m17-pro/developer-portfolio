@@ -9,11 +9,12 @@
       "en": "Software developer"
     },
     "heroPhoto": {
-      "kind": "placeholder",
+      "kind": "image",
       "alt": {
         "es": "Espacio reservado para la foto de Samuel en el inicio",
         "en": "Space reserved for Samuel's photo in the hero"
-      }
+      },
+      "src": "https://res.cloudinary.com/vv9qpxwb/image/upload/v1796133098/Sam.jpg"
     },
     "github": "https://github.com/S4m17-pro",
     "availability": null,

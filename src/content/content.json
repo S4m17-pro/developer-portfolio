@@ -292,11 +292,12 @@
         "en": "The repository returned 404. Update the entry from the editor when you have the correct link."
       },
       "media": {
-        "kind": "placeholder",
+        "kind": "image",
         "alt": {
           "es": "Espacio reservado para Buscaminas",
           "en": "Space reserved for Minesweeper"
-        }
+        },
+        "src": "https://res.cloudinary.com/vv9qpxwb/image/upload/v1796132305/Buscaminas.jpg"
       },
       "accent": "cyan"
     },

@@ -100,7 +100,7 @@
             "es": "Ver código",
             "en": "View code"
           },
-          "url": "https://github.com/S4m17-pro/Unifind"
+          "url": "https://github.com/S4m17-pro/Unifind.git"
         }
       ],
       "note": {
@@ -108,11 +108,12 @@
         "en": "Privacy: the public catalog only shows category, date, building or room, and the desk holding the item. It does not expose photos, QR codes, shelf location, or image URLs; photos are served as authenticated assets and signed server-side for staff."
       },
       "media": {
-        "kind": "placeholder",
+        "kind": "image",
         "alt": {
           "es": "Espacio reservado para una captura de UniFind",
           "en": "Space reserved for a UniFind screenshot"
-        }
+        },
+        "src": "https://res.cloudinary.com/vv9qpxwb/image/upload/v1796148065/Captura_desde_2026-12-01_12-59-11.png"
       },
       "accent": "lime"
     },
@@ -196,10 +197,10 @@
       "links": [
         {
           "label": {
-            "es": "Visitar sitio",
-            "en": "Visit site"
+            "es": "Ver código",
+            "en": "View Code"
           },
-          "url": "https://www.optimoperfumeria.co/"
+          "url": "https://github.com/LewisBz/OptimoPerfumeria.git"
         }
       ],
       "note": {
@@ -307,7 +308,9 @@
       "id": "museo-digital",
       "title": "Museo Digital Interactivo",
       "featured": false,
-      "categories": [],
+      "categories": [
+        "academic"
+      ],
       "origin": "unconfirmed",
       "type": {
         "es": "Prototipo interactivo",
@@ -318,12 +321,18 @@
         "en": "Project · role to confirm"
       },
       "summary": {
-        "es": "Prototipo interactivo de museo digital desarrollado en TypeScript. El repositorio público no incluye README, por lo que el alcance y el rol se describen con prudencia.",
-        "en": "Interactive digital museum prototype built with TypeScript. The public repository has no README, so scope and role are described conservatively."
+        "es": "Plataforma interactiva del museo digital universitario del Programa de Ingeniería de Sistemas — Universidad Libre. Aplicación monolítica Flask (patrón MVC) con vistas Jinja2, API REST y autenticación JWT.",
+        "en": "Interactive platform for the university digital museum, developed by the Systems Engineering Program at Universidad Libre. A monolithic Flask application (following the MVC pattern) featuring Jinja2 views, a REST API, and JWT authentication."
       },
       "tags": [
-        "TypeScript",
-        "Prototipo"
+        "Python 3.12+ / Flask 3.1",
+        "ORM\tFlask-SQLAlchemy 3.1 (SQLAlchemy 2.x)",
+        "MySQL 8.0",
+        "Marshmallow 4",
+        "Flask-JWT-Extended 4.7 (JWT + roles + 2FA)",
+        "Jinja2 + CSS + JavaScript vanilla",
+        "Docker + Docker Compose",
+        "WSGI\tGunicorn"
       ],
       "links": [
         {
@@ -331,7 +340,7 @@
             "es": "Ver código",
             "en": "View code"
           },
-          "url": "https://github.com/S4m17-pro/Prototipo-Museo-Digital-Interactivo"
+          "url": "https://github.com/SebastianArrieta/UniLibreTour.git"
         }
       ],
       "media": {

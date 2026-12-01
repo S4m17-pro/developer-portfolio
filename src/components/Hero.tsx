@@ -1,6 +1,7 @@
 import { ArrowUpRight } from 'lucide-react'
 import { m, type Variants } from 'framer-motion'
 import { site } from '../data/site'
+import { mediaSrcSet, mediaUrl } from '../lib/cloudinary'
 import { useSiteCopy } from '../i18n/I18nContext'
 import { AnimatedText, fadeUp } from './Motion'
 import { Reveal, ScrollCue } from './Reveal'
@@ -13,6 +14,7 @@ const copyVariants: Variants = {
 
 export function Hero() {
   const { t, role, lang } = useSiteCopy()
+  const heroPhotoUrl = site.heroPhoto.kind === 'image' ? mediaUrl(site.heroPhoto.src) : ''
 
   return (
     <section className="hero section-wrap" id="home" aria-labelledby="hero-title">
@@ -37,11 +39,27 @@ export function Hero() {
         </m.div>
       </m.div>
 
-      <Reveal className="hero-art">
+      <Reveal className={`hero-art ${heroPhotoUrl ? 'has-photo' : ''}`}>
         <div className="art-orbit orbit-one" aria-hidden="true" />
         <div className="art-orbit orbit-two" aria-hidden="true" />
         <div className="art-orbit orbit-three" aria-hidden="true" />
-        <div className="art-core" aria-hidden="true"><span>{'{'}</span><strong>S</strong><span>{'}'}</span></div>
+
+        {heroPhotoUrl ? (
+          <img
+            className="hero-photo"
+            src={heroPhotoUrl}
+            srcSet={mediaSrcSet(site.heroPhoto.src)}
+            sizes="(max-width: 900px) 80vw, 460px"
+            alt={site.heroPhoto.alt[lang]}
+            decoding="async"
+          />
+        ) : (
+          <>
+            <div className="art-core" aria-hidden="true"><span>{'{'}</span><strong>S</strong><span>{'}'}</span></div>
+            <span className="hero-photo-caption mono" aria-hidden="true">{t('mediaPlaceholder')} · {t('heroPhotoLabel')}</span>
+          </>
+        )}
+
         <span className="art-chip chip-one" aria-hidden="true">&lt;build /&gt;</span>
         <span className="art-chip chip-two" aria-hidden="true">const ideas = true;</span>
         <span className="art-index mono" aria-hidden="true">FIG. 01 — SOFTWARE / HUMAN</span>

@@ -29,6 +29,7 @@ const projectOrigins: ProjectOrigin[] = [
 ]
 const accents: Project['accent'][] = ['lime', 'cyan', 'violet']
 const mediaKinds: ProjectMedia['kind'][] = ['image', 'video', 'placeholder']
+const heroPhotoKinds: ProjectMedia['kind'][] = ['image', 'placeholder']
 const eventKinds: EventKind[] = ['hackathon', 'conference', 'bootcamp', 'workshop', 'course']
 
 const categoryLabels: Record<ProjectCategory, string> = {
@@ -89,6 +90,7 @@ const translationGroups: { title: string; keys: string[] }[] = [
       'heroMeta',
       'scrollHint',
       'heroArtLabel',
+      'heroPhotoLabel',
       'githubLabel',
     ],
   },
@@ -985,6 +987,31 @@ export function AdminEditor() {
                       onChange={(availability) => mutate((draft) => { draft.site.availability = availability })}
                     />
                   )}
+                </SectionCard>
+
+                <SectionCard title="Foto del hero">
+                  <p className="admin-note">Pega una URL pública de tu foto. Mientras esté vacía se ve el espacio reservado.</p>
+                  <SelectField
+                    label="Tipo"
+                    value={content.site.heroPhoto.kind}
+                    options={heroPhotoKinds}
+                    format={(value) => value === 'placeholder' ? 'Sin foto todavía' : 'Imagen'}
+                    onChange={(kind) => mutate((draft) => { draft.site.heroPhoto.kind = kind })}
+                  />
+                  {content.site.heroPhoto.kind === 'image' && (
+                    <Field
+                      label="URL de la foto"
+                      value={content.site.heroPhoto.src ?? ''}
+                      placeholder="URL pública de la imagen"
+                      onChange={(src) => mutate((draft) => { draft.site.heroPhoto.src = src })}
+                    />
+                  )}
+                  <LocalizedField
+                    label="Texto alternativo"
+                    value={content.site.heroPhoto.alt}
+                    multiline
+                    onChange={(alt) => mutate((draft) => { draft.site.heroPhoto.alt = alt })}
+                  />
                 </SectionCard>
 
                 <SectionCard title="Contacto">

@@ -87,6 +87,7 @@ export interface Site {
   brandSuffix: string
   displayName: string
   role: Localized
+  heroPhoto: ProjectMedia
   github: string
   availability: Localized | null
   contact: {

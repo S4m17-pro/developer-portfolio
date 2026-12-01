@@ -8,6 +8,13 @@
       "es": "Desarrollador de software",
       "en": "Software developer"
     },
+    "heroPhoto": {
+      "kind": "placeholder",
+      "alt": {
+        "es": "Espacio reservado para la foto de Samuel en el inicio",
+        "en": "Space reserved for Samuel's photo in the hero"
+      }
+    },
     "github": "https://github.com/S4m17-pro",
     "availability": null,
     "contact": {
@@ -741,6 +748,7 @@
       "heroMeta": "DESARROLLO · COLABORACIÓN · APRENDIZAJE",
       "scrollHint": "DESLIZA PARA EXPLORAR",
       "heroArtLabel": "Ilustración abstracta de código",
+      "heroPhotoLabel": "FOTO DEL HERO",
       "githubLabel": "GitHub",
       "aboutLabel": "01 — SOBRE MÍ",
       "aboutTitleA": "Código claro.",
@@ -836,6 +844,7 @@
       "heroMeta": "DEVELOPMENT · COLLABORATION · LEARNING",
       "scrollHint": "SCROLL TO EXPLORE",
       "heroArtLabel": "Abstract code illustration",
+      "heroPhotoLabel": "HERO PHOTO",
       "githubLabel": "GitHub",
       "aboutLabel": "01 — ABOUT ME",
       "aboutTitleA": "Clear code.",

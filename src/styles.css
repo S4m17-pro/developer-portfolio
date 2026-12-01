@@ -392,6 +392,36 @@ body {
   background: radial-gradient(circle at 50% 50%, rgba(200, 241, 105, 0.055), transparent 62%);
 }
 
+.hero-art.has-photo {
+  border-color: rgba(200, 241, 105, 0.18);
+}
+
+.hero-photo {
+  position: absolute;
+  z-index: 1;
+  inset: 8%;
+  width: 84%;
+  height: 84%;
+  object-fit: cover;
+  border: 1px solid var(--color-line);
+  border-radius: 50%;
+  box-shadow: 0 24px 80px rgba(0, 0, 0, 0.45);
+}
+
+.hero-art.has-photo .art-core { display: none; }
+
+.hero-photo-caption {
+  position: absolute;
+  top: 12%;
+  left: 50%;
+  z-index: 2;
+  transform: translateX(-50%);
+  color: var(--color-dim);
+  font-size: 9px;
+  text-align: center;
+  white-space: nowrap;
+}
+
 .art-orbit {
   position: absolute;
   border: 1px solid rgba(255, 255, 255, 0.08);

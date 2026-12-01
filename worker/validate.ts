@@ -18,6 +18,7 @@ const requiredTranslationKeys = [
   'navAbout',
   'navWork',
   'navEvents',
+  'navRoles',
   'navContact',
   'openMenu',
   'closeMenu',
@@ -34,6 +35,7 @@ const requiredTranslationKeys = [
   'heroMeta',
   'scrollHint',
   'heroArtLabel',
+  'heroPhotoLabel',
   'githubLabel',
   'aboutLabel',
   'aboutTitleA',
@@ -76,6 +78,15 @@ const requiredTranslationKeys = [
   'eventParticipationLabel',
   'learningsLabel',
   'eventEmptyState',
+  'rolesLabel',
+  'rolesTitleA',
+  'rolesTitleB',
+  'rolesIntro',
+  'rolePeriodLabel',
+  'roleOrganizationLabel',
+  'roleLocationLabel',
+  'responsibilitiesLabel',
+  'roleEvidenceLabel',
   'contactLabel',
   'contactTitleA',
   'contactTitleB',
@@ -179,10 +190,22 @@ function isEvent(value: unknown): boolean {
   return isStringIn(value.accent, projectAccents)
 }
 
+function isRole(value: unknown): boolean {
+  if (!isRecord(value)) return false
+  if (!isString(value.id) || !isString(value.title)) return false
+  if (!isLocalized(value.organization) || !isLocalized(value.period) || !isLocalized(value.location)) return false
+  if (!isLocalized(value.summary)) return false
+  if (!isLocalizedList(value.responsibilities) || !isStringArray(value.tags)) return false
+  if (!Array.isArray(value.links) || !value.links.every(isProjectLink)) return false
+  if (!isProjectMedia(value.media)) return false
+  return isStringIn(value.accent, projectAccents)
+}
+
 function isSite(value: unknown): boolean {
   if (!isRecord(value)) return false
   if (![value.brand, value.brandMark, value.brandSuffix, value.displayName, value.github].every(isString)) return false
   if (!isLocalized(value.role)) return false
+  if (!isProjectMedia(value.heroPhoto)) return false
   if (value.availability !== null && !isLocalized(value.availability)) return false
 
   const contact = value.contact
@@ -206,5 +229,6 @@ export function isPortfolioContent(value: unknown): value is PortfolioContent {
   if (!isSite(value.site)) return false
   if (!Array.isArray(value.projects) || !value.projects.every(isProject)) return false
   if (!Array.isArray(value.events) || !value.events.every(isEvent)) return false
+  if (!Array.isArray(value.roles) || !value.roles.every(isRole)) return false
   return isTranslations(value.translations)
 }

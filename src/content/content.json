@@ -513,11 +513,12 @@
         }
       ],
       "media": {
-        "kind": "placeholder",
+        "kind": "image",
         "alt": {
           "es": "Espacio reservado para Hackathon 2026",
           "en": "Space reserved for Hackathon 2026"
-        }
+        },
+        "src": "https://res.cloudinary.com/vv9qpxwb/image/upload/v1796135825/imagen_2026-12-01_093703530.png"
       },
       "accent": "lime"
     }

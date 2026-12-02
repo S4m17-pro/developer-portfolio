@@ -3,7 +3,7 @@ import { m, useReducedMotion, type Variants } from 'framer-motion'
 import { site } from '../data/site'
 import { mediaSrcSet, mediaUrl } from '../lib/cloudinary'
 import { useSiteCopy } from '../i18n/I18nContext'
-import { AnimatedText, fadeUp } from './Motion'
+import { AnimatedText, fadeUp, useIsMobile } from './Motion'
 import { Reveal, ScrollCue } from './Reveal'
 import { Typewriter } from './Typewriter'
 
@@ -16,6 +16,7 @@ export function Hero() {
   const { t, role, lang } = useSiteCopy()
   const heroPhotoUrl = site.heroPhoto.kind === 'image' ? mediaUrl(site.heroPhoto.src) : ''
   const reduceMotion = useReducedMotion()
+  const isMobile = useIsMobile()
 
   return (
     <section className="hero section-wrap" id="home" aria-labelledby="hero-title">
@@ -29,7 +30,7 @@ export function Hero() {
         </h1>
         <m.p className="hero-intro" variants={fadeUp}>{t('heroIntro')}</m.p>
         <m.div className="hero-role mono" variants={fadeUp}>
-          <Typewriter key={lang} words={[role, t('heroTyping2'), t('heroTyping3')]} />
+          <Typewriter key={lang} words={[role, t('heroTyping2'), t('heroTyping3')]} enabled={!isMobile} />
         </m.div>
         <m.div className="hero-actions" variants={fadeUp}>
           <a className="button-primary" href="#work">{t('exploreWork')}<ArrowUpRight size={16} aria-hidden="true" /></a>

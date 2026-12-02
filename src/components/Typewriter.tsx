@@ -5,9 +5,10 @@ type TypewriterProps = {
   words: string[]
   speed?: number
   pause?: number
+  enabled?: boolean
 }
 
-export function Typewriter({ words, speed = 55, pause = 1300 }: TypewriterProps) {
+export function Typewriter({ words, speed = 55, pause = 1300, enabled = true }: TypewriterProps) {
   const reduceMotion = useReducedMotion()
   const [wordIndex, setWordIndex] = useState(0)
   const [charIndex, setCharIndex] = useState(0)
@@ -16,7 +17,7 @@ export function Typewriter({ words, speed = 55, pause = 1300 }: TypewriterProps)
   const current = words[wordIndex] ?? ''
 
   useEffect(() => {
-    if (reduceMotion || words.length === 0) return
+    if (!enabled || reduceMotion || words.length === 0) return
 
     let delay = speed
     if (!deleting && charIndex === current.length) delay = pause
@@ -36,9 +37,9 @@ export function Typewriter({ words, speed = 55, pause = 1300 }: TypewriterProps)
     }, delay)
 
     return () => window.clearTimeout(timer)
-  }, [charIndex, current, deleting, pause, reduceMotion, speed, words.length])
+  }, [charIndex, current, deleting, enabled, pause, reduceMotion, speed, words.length])
 
-  if (reduceMotion || words.length === 0) {
+  if (!enabled || reduceMotion || words.length === 0) {
     return <span>{words[0] ?? ''}</span>
   }
 

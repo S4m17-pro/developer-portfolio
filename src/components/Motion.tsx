@@ -2,8 +2,10 @@ import { animate, m, useMotionValue, useMotionValueEvent, useReducedMotion } fro
 import type { Variants } from 'framer-motion'
 import { useEffect, useState } from 'react'
 
-function useIsMobile(): boolean {
-  const [mobile, setMobile] = useState(false)
+export function useIsMobile(): boolean {
+  const [mobile, setMobile] = useState(
+    () => typeof window !== 'undefined' && window.matchMedia('(max-width: 640px)').matches,
+  )
 
   useEffect(() => {
     const mediaQuery = window.matchMedia('(max-width: 640px)')

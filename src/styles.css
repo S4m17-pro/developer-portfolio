@@ -1507,6 +1507,21 @@ body {
   .typewriter-cursor { animation: none; }
 }
 
+@media (max-width: 640px) {
+  .noise { display: none; }
+  .site-header {
+    background: rgba(9, 11, 16, 0.96);
+    backdrop-filter: none;
+  }
+  .shine::after,
+  .status-ping,
+  .art-orbit,
+  .art-chip,
+  .typewriter-cursor { animation: none; }
+  .shine::after { display: none; }
+  .admin-panel { backdrop-filter: none; background: rgba(16, 19, 26, 0.99); }
+}
+
 @media (max-width: 900px) {
   .desktop-nav { display: none; }
   .header-language { display: none; }

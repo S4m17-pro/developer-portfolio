@@ -11,6 +11,7 @@ import type {
   ProjectMedia,
   ProjectOrigin,
 } from '../data/types'
+import { AdminFormSkeleton } from '../components/Skeleton'
 
 const workerUrl = import.meta.env.VITE_ADMIN_WORKER_URL?.replace(/\/$/, '')
 const homeUrl = import.meta.env.BASE_URL || '/'
@@ -973,10 +974,14 @@ export function AdminEditor() {
       </p>
 
       {!content ? (
-        <div className="admin-empty">
-          <p>El editor usa OAuth de GitHub. Solo la cuenta autorizada puede guardar cambios en <code>main</code>.</p>
-          {workerUrl && <a className="admin-button" href={`${workerUrl}/auth`}>Entrar con GitHub</a>}
-        </div>
+        status.kind === 'loading' ? (
+          <AdminFormSkeleton />
+        ) : (
+          <div className="admin-empty">
+            <p>El editor usa OAuth de GitHub. Solo la cuenta autorizada puede guardar cambios en <code>main</code>.</p>
+            {workerUrl && <a className="admin-button" href={`${workerUrl}/auth`}>Entrar con GitHub</a>}
+          </div>
+        )
       ) : (
         <>
           <div className="admin-meta mono">

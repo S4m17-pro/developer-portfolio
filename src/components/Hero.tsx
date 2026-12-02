@@ -5,6 +5,7 @@ import { mediaSrcSet, mediaUrl } from '../lib/cloudinary'
 import { useSiteCopy } from '../i18n/I18nContext'
 import { AnimatedText, fadeUp, useIsMobile } from './Motion'
 import { Reveal, ScrollCue } from './Reveal'
+import { Skeleton, useImageLoad } from './Skeleton'
 import { Typewriter } from './Typewriter'
 
 const copyVariants: Variants = {
@@ -17,6 +18,7 @@ export function Hero() {
   const heroPhotoUrl = site.heroPhoto.kind === 'image' ? mediaUrl(site.heroPhoto.src) : ''
   const reduceMotion = useReducedMotion()
   const isMobile = useIsMobile()
+  const photo = useImageLoad(heroPhotoUrl)
 
   return (
     <section className="hero section-wrap" id="home" aria-labelledby="hero-title">
@@ -30,7 +32,12 @@ export function Hero() {
         </h1>
         <m.p className="hero-intro" variants={fadeUp}>{t('heroIntro')}</m.p>
         <m.div className="hero-role mono" variants={fadeUp}>
-          <Typewriter key={lang} words={[role, t('heroTyping2'), t('heroTyping3')]} enabled={!isMobile} />
+          <Typewriter
+            key={lang}
+            words={[role, t('heroTyping2'), t('heroTyping3')]}
+            speed={isMobile ? 80 : 55}
+            pause={isMobile ? 1800 : 1300}
+          />
         </m.div>
         <m.div className="hero-actions" variants={fadeUp}>
           <a className="button-primary" href="#work">{t('exploreWork')}<ArrowUpRight size={16} aria-hidden="true" /></a>
@@ -47,16 +54,22 @@ export function Hero() {
         <div className="art-orbit orbit-three" aria-hidden="true" />
 
         {heroPhotoUrl ? (
-          <img
-            className="hero-photo"
-            src={heroPhotoUrl}
-            srcSet={mediaSrcSet(site.heroPhoto.src)}
-            sizes="(max-width: 900px) 80vw, 460px"
-            alt={site.heroPhoto.alt[lang]}
-            decoding="async"
-            loading="eager"
-            fetchPriority="high"
-          />
+          <>
+            {!photo.loaded && <Skeleton className="hero-photo-skeleton" />}
+            <img
+              ref={photo.ref}
+              className={`hero-photo ${photo.loaded ? 'is-loaded' : ''}`.trim()}
+              src={heroPhotoUrl}
+              srcSet={mediaSrcSet(site.heroPhoto.src)}
+              sizes="(max-width: 900px) 80vw, 460px"
+              alt={site.heroPhoto.alt[lang]}
+              decoding="async"
+              loading="eager"
+              fetchPriority="high"
+              onLoad={photo.onLoad}
+              onError={photo.onError}
+            />
+          </>
         ) : (
           <>
             <div className="art-core" aria-hidden="true"><span>{'{'}</span><strong>S</strong><span>{'}'}</span></div>

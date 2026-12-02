@@ -447,45 +447,54 @@
       "accent": "cyan"
     },
     {
-      "id": "vct-project-db",
-      "title": "VCT Project DB",
+      "id": "vct-project",
+      "title": "VCT Project ",
       "featured": false,
       "categories": [
         "academic"
       ],
       "origin": "academic",
       "type": {
-        "es": "Base de datos",
-        "en": "Database project"
+        "es": "Base de datos Web INterace",
+        "en": "Database Project | Web Interface"
       },
       "role": {
-        "es": "Proyecto de equipo · rol por confirmar",
-        "en": "Team project · role to confirm"
+        "es": "Proyecto de equipo",
+        "en": "Team project "
       },
       "summary": {
-        "es": "Proyecto de base de datos para información de VCT (agentes, equipos y partidas), con esquema PostgreSQL e infraestructura Docker. El README describe el flujo de trabajo del equipo.",
+        "es": "Proyecto de base de datos para información de VCT (agentes, equipos y partidas), con esquema PostgreSQL e infraestructura Docker y vistas en React. El README describe el flujo de trabajo del equipo.",
         "en": "Database project for VCT data (agents, teams, and matches), with a PostgreSQL schema and Docker setup. The README describes the team workflow."
       },
       "tags": [
         "Python",
         "PostgreSQL",
-        "Docker"
+        "Docker",
+        "React"
       ],
       "links": [
         {
           "label": {
-            "es": "Ver código",
-            "en": "View code"
+            "es": "Ver código Interfaz",
+            "en": "View code Interface"
           },
-          "url": "https://github.com/S4m17-pro/vct-project-db"
+          "url": "https://github.com/S4m17-pro/vct-victory-hub.git"
+        },
+        {
+          "label": {
+            "es": "Ver Codigo Backend",
+            "en": "View Backend Code "
+          },
+          "url": "https://github.com/S4m17-pro/vct-project-db.git"
         }
       ],
       "media": {
-        "kind": "placeholder",
+        "kind": "image",
         "alt": {
           "es": "Espacio reservado para VCT Project DB",
           "en": "Space reserved for VCT Project DB"
-        }
+        },
+        "src": "https://res.cloudinary.com/vv9qpxwb/image/upload/v1796245691/Captura_desde_2026-12-02_16-07-39.png"
       },
       "accent": "violet"
     },

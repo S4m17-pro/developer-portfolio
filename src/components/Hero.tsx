@@ -1,5 +1,5 @@
 import { ArrowUpRight } from 'lucide-react'
-import { m, type Variants } from 'framer-motion'
+import { m, useReducedMotion, type Variants } from 'framer-motion'
 import { site } from '../data/site'
 import { mediaSrcSet, mediaUrl } from '../lib/cloudinary'
 import { useSiteCopy } from '../i18n/I18nContext'
@@ -15,6 +15,7 @@ const copyVariants: Variants = {
 export function Hero() {
   const { t, role, lang } = useSiteCopy()
   const heroPhotoUrl = site.heroPhoto.kind === 'image' ? mediaUrl(site.heroPhoto.src) : ''
+  const reduceMotion = useReducedMotion()
 
   return (
     <section className="hero section-wrap" id="home" aria-labelledby="hero-title">
@@ -52,6 +53,8 @@ export function Hero() {
             sizes="(max-width: 900px) 80vw, 460px"
             alt={site.heroPhoto.alt[lang]}
             decoding="async"
+            loading="eager"
+            fetchPriority="high"
           />
         ) : (
           <>
@@ -65,7 +68,9 @@ export function Hero() {
         <span className="art-index mono" aria-hidden="true">FIG. 01 — SOFTWARE / HUMAN</span>
       </Reveal>
 
-      <a className="scroll-hint mono" href="#about"><ScrollCue /><span>{t('scrollHint')}</span></a>
+      {!reduceMotion && (
+        <a className="scroll-hint mono" href="#about"><ScrollCue /><span>{t('scrollHint')}</span></a>
+      )}
     </section>
   )
 }

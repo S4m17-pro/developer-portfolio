@@ -17,7 +17,7 @@ export default function App() {
   const { t } = useI18n()
 
   return (
-    <MotionConfig reducedMotion="user">
+    <MotionConfig reducedMotion="user" transition={{ duration: 0.4 }}>
       <div className="noise" aria-hidden="true" />
       <a className="skip-link" href="#main">{t('skipLink')}</a>
       <Header />

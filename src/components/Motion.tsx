@@ -2,6 +2,20 @@ import { animate, m, useMotionValue, useMotionValueEvent, useReducedMotion } fro
 import type { Variants } from 'framer-motion'
 import { useEffect, useState } from 'react'
 
+function useIsMobile(): boolean {
+  const [mobile, setMobile] = useState(false)
+
+  useEffect(() => {
+    const mediaQuery = window.matchMedia('(max-width: 640px)')
+    const update = () => setMobile(mediaQuery.matches)
+    update()
+    mediaQuery.addEventListener('change', update)
+    return () => mediaQuery.removeEventListener('change', update)
+  }, [])
+
+  return mobile
+}
+
 export const fadeUp: Variants = {
   hidden: { opacity: 0, y: 14 },
   show: { opacity: 1, y: 0, transition: { duration: 0.45, ease: [0.22, 1, 0.36, 1] } },
@@ -26,9 +40,10 @@ type AnimatedTextProps = {
 
 export function AnimatedText({ text, className = '', delay = 0, inView = false }: AnimatedTextProps) {
   const reduceMotion = useReducedMotion()
+  const isMobile = useIsMobile()
   const words = text.split(' ').filter(Boolean)
 
-  if (reduceMotion) return <span className={className}>{text}</span>
+  if (reduceMotion || isMobile) return <span className={className}>{text}</span>
 
   const trigger = inView
     ? { initial: 'hidden', whileInView: 'show', viewport: { once: true, amount: 0.35 } }
@@ -61,13 +76,14 @@ export function AnimatedText({ text, className = '', delay = 0, inView = false }
 
 export function NumberTicker({ value }: { value: number }) {
   const reduceMotion = useReducedMotion()
-  const [display, setDisplay] = useState(reduceMotion ? value : 0)
-  const count = useMotionValue(reduceMotion ? value : 0)
+  const isMobile = useIsMobile()
+  const [display, setDisplay] = useState(reduceMotion || isMobile ? value : 0)
+  const count = useMotionValue(reduceMotion || isMobile ? value : 0)
 
   useMotionValueEvent(count, 'change', (latest) => setDisplay(Math.round(latest)))
 
   useEffect(() => {
-    if (reduceMotion) {
+    if (reduceMotion || isMobile) {
       count.set(value)
       setDisplay(value)
       return
@@ -76,7 +92,7 @@ export function NumberTicker({ value }: { value: number }) {
     count.set(0)
     const controls = animate(count, value, { duration: 0.75, ease: [0.22, 1, 0.36, 1] })
     return () => controls.stop()
-  }, [count, reduceMotion, value])
+  }, [count, isMobile, reduceMotion, value])
 
   return <span className="mono">{String(display).padStart(2, '0')}</span>
 }

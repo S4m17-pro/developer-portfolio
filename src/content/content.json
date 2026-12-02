@@ -190,8 +190,8 @@
         "en": "Live website"
       },
       "role": {
-        "es": "Colaboración · alcance por confirmar",
-        "en": "Collaboration · scope to confirm"
+        "es": "Colaboración · Desarrollo UI y UX",
+        "en": "Collaboration · sUI/UX Development"
       },
       "summary": {
         "es": "Sitio público de una perfumería. Se presenta como una colaboración en un producto real ya publicado, sin atribuir su autoría total.",
@@ -215,11 +215,12 @@
         "en": "This project is in the delivery phase; however, it is currently on hold due to external factors."
       },
       "media": {
-        "kind": "placeholder",
+        "kind": "image",
         "alt": {
           "es": "Espacio reservado para una captura del sitio de Óptimo Perfumería",
           "en": "Space reserved for an Óptimo Perfumería screenshot"
-        }
+        },
+        "src": "https://res.cloudinary.com/vv9qpxwb/image/upload/v1796216137/imagen_2026-12-02_075535495.png"
       },
       "accent": "violet"
     },
@@ -845,11 +846,12 @@
         }
       ],
       "media": {
-        "kind": "placeholder",
+        "kind": "image",
         "alt": {
           "es": "Espacio reservado para la captura de la página principal de la Student Branch IEEE Universidad Libre Barranquilla",
           "en": "Space reserved for a screenshot of the IEEE Student Branch Universidad Libre Barranquilla homepage"
-        }
+        },
+        "src": "https://res.cloudinary.com/vv9qpxwb/image/upload/v1796242099/IMG_6111.jpg"
       },
       "accent": "lime"
     }

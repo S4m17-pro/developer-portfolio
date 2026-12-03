@@ -22,6 +22,11 @@
 html {
   scroll-behavior: smooth;
   scroll-padding-top: 92px;
+  overflow-x: hidden;
+}
+
+@supports (overflow-x: clip) {
+  html { overflow-x: clip; }
 }
 
 body {
@@ -433,6 +438,12 @@ body {
 .hero-art.has-photo .chip-one { top: 4%; left: -3%; }
 .hero-art.has-photo .chip-two { bottom: 6%; right: -3%; }
 .hero-art.has-photo .art-index { bottom: 0; left: 14%; z-index: 3; }
+
+/* Tablets and small laptops: keep the rings inside the viewport. */
+@media (min-width: 901px) and (max-width: 1279px) {
+  .hero-art.has-photo .orbit-two { inset: -2%; }
+  .hero-art.has-photo .orbit-three { inset: -4%; }
+}
 
 .hero-photo-caption {
   position: absolute;

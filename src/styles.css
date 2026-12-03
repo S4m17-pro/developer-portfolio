@@ -1366,6 +1366,10 @@ body {
   min-width: 0;
 }
 
+.role-evidence img {
+  object-position: center 75%;
+}
+
 .role-evidence-label {
   margin: 0;
   color: var(--color-dim);

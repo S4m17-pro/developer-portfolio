@@ -1367,7 +1367,9 @@ body {
 }
 
 .role-evidence img {
-  object-position: center 75%;
+  object-position: center bottom;
+  transform: scale(1.26);
+  transform-origin: center 94%;
 }
 
 .role-evidence-label {

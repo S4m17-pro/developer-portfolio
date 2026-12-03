@@ -9,6 +9,7 @@ import { Hero } from './components/Hero'
 import { useIsMobile } from './components/Motion'
 import { Projects } from './components/Projects'
 import { Roles } from './components/Roles'
+import { SectionRail } from './components/SectionRail'
 import { AdminPanelSkeleton } from './components/Skeleton'
 import { useI18n } from './i18n/I18nContext'
 
@@ -24,6 +25,7 @@ export default function App() {
       <div className="noise" aria-hidden="true" />
       <a className="skip-link" href="#main">{t('skipLink')}</a>
       <Header />
+      {!showAdmin && <SectionRail />}
       <main id="main">
         <Hero />
         <About />

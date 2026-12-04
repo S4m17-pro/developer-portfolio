@@ -150,6 +150,14 @@ body {
 }
 
 .brand-mark {
+  display: block;
+  width: 28px;
+  height: 28px;
+  flex-shrink: 0;
+  object-fit: contain;
+}
+
+.brand-mark-text {
   display: grid;
   place-items: center;
   width: 28px;

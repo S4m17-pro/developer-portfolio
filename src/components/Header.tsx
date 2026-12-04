@@ -65,7 +65,7 @@ export function Header() {
       <m.div className="scroll-progress" style={{ scaleX: progress }} aria-hidden="true" />
       <div className="header-inner section-wrap">
         <a href="#home" className="brand" aria-label={t('brandAria')}>
-          <span className="brand-mark" aria-hidden="true">{site.brandMark}</span>
+          <img className="brand-mark" src={`${import.meta.env.BASE_URL}brand/deku-lion-icon-lime.svg`} alt="" aria-hidden="true" width="28" height="28" />
           <span>{site.brand.split('/')[0]}<span className="brand-muted">{site.brandSuffix}</span></span>
         </a>
 

@@ -41,7 +41,7 @@ export function Contact() {
           <a className="contact-cta" href={site.github} target="_blank" rel="noreferrer noopener">
             {t('contactCta')}<ArrowUpRight size={18} aria-hidden="true" />
           </a>
-          <span className="contact-decoration" aria-hidden="true">✳</span>
+          <img className="contact-decoration" src="/brand/deku-lion-color.svg" alt="" aria-hidden="true" />
         </div>
 
         <div className="contact-details">

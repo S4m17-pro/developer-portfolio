@@ -1066,10 +1066,10 @@ body {
   right: 36px;
   top: 16px;
   z-index: 1;
-  width: clamp(170px, 20vw, 240px);
+  width: clamp(160px, 19vw, 220px);
   height: auto;
-  opacity: 0.24;
-  filter: drop-shadow(0 8px 24px rgba(1, 151, 118, 0.14));
+  opacity: 0.42;
+  filter: drop-shadow(0 8px 24px rgba(1, 151, 118, 0.16));
   pointer-events: none;
   user-select: none;
 }
@@ -1837,7 +1837,7 @@ img.visual-media:not(.is-loaded) { opacity: 0; }
   .event-facts { flex-direction: column; gap: 8px; }
   .contact-section { padding-block: 8px 80px; }
   .contact-panel { padding: 28px; }
-  .contact-decoration { top: 14px; right: 14px; width: 132px; opacity: 0.16; }
+  .contact-decoration { top: 14px; right: 14px; width: 124px; opacity: 0.22; }
   .footer-meta { order: 3; width: 100%; }
 }
 

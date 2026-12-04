@@ -1,6 +1,7 @@
 import { m, useReducedMotion } from 'framer-motion'
 import { ArrowUpRight, Building2, CalendarClock, MapPin, ShieldCheck } from 'lucide-react'
-import { roles } from '../data/roles'
+import { EditableCopy } from '../admin/Editable'
+import { useContent } from '../content/ContentContext'
 import { localize, type PortfolioRole } from '../data/types'
 import { useI18n } from '../i18n/I18nContext'
 import { itemVariants, listVariants } from './Motion'
@@ -62,7 +63,8 @@ function RoleCard({ role, index }: { role: PortfolioRole; index: number }) {
 }
 
 export function Roles() {
-  const { t } = useI18n()
+  const { content } = useContent()
+  const roles = content.roles
   const reduceMotion = useReducedMotion()
 
   if (roles.length === 0) return null
@@ -74,10 +76,10 @@ export function Roles() {
   return (
     <section className="section-wrap roles-section" id="roles" aria-labelledby="roles-title">
       <Reveal>
-        <p className="eyebrow"><span className="eyebrow-line" aria-hidden="true" /><span>{t('rolesLabel')}</span></p>
+        <p className="eyebrow"><span className="eyebrow-line" aria-hidden="true" /><EditableCopy k="rolesLabel" /></p>
         <div className="work-heading-row">
-          <h2 id="roles-title"><span>{t('rolesTitleA')}</span> <span className="muted-title">{t('rolesTitleB')}</span></h2>
-          <p>{t('rolesIntro')}</p>
+          <h2 id="roles-title"><EditableCopy k="rolesTitleA" /> <EditableCopy k="rolesTitleB" className="muted-title" /></h2>
+          <p><EditableCopy k="rolesIntro" multiline /></p>
         </div>
       </Reveal>
 

@@ -1,7 +1,8 @@
 import { useState } from 'react'
 import { AnimatePresence, LayoutGroup, m, useReducedMotion } from 'framer-motion'
 import { ArrowUpRight, Building2, GraduationCap, MapPin, UserRound } from 'lucide-react'
-import { events } from '../data/events'
+import { EditableCopy } from '../admin/Editable'
+import { useContent } from '../content/ContentContext'
 import { localize, type EventKind, type PortfolioEvent } from '../data/types'
 import { useI18n } from '../i18n/I18nContext'
 import type { TranslationKey } from '../i18n/translations'
@@ -76,6 +77,8 @@ function EventCard({ event, index }: { event: PortfolioEvent; index: number }) {
 
 export function Events() {
   const { t } = useI18n()
+  const { content } = useContent()
+  const events = content.events
   const [filter, setFilter] = useState<Filter>('all')
   const reduceMotion = useReducedMotion()
 
@@ -91,10 +94,10 @@ export function Events() {
   return (
     <section className="section-wrap events-section" id="events" aria-labelledby="events-title">
       <Reveal>
-        <p className="eyebrow"><span className="eyebrow-line" aria-hidden="true" /><span>{t('eventsLabel')}</span></p>
+        <p className="eyebrow"><span className="eyebrow-line" aria-hidden="true" /><EditableCopy k="eventsLabel" /></p>
         <div className="work-heading-row">
-          <h2 id="events-title"><AnimatedText text={t('eventsTitleA')} inView /> <AnimatedText text={t('eventsTitleB')} className="muted-title" inView /></h2>
-          <p>{t('eventsIntro')}</p>
+          <h2 id="events-title"><AnimatedText text={t('eventsTitleA')} inView editableKey="eventsTitleA" /> <AnimatedText text={t('eventsTitleB')} className="muted-title" inView editableKey="eventsTitleB" /></h2>
+          <p><EditableCopy k="eventsIntro" multiline /></p>
         </div>
 
         <LayoutGroup id="event-filters">
@@ -122,7 +125,7 @@ export function Events() {
         </LayoutGroup>
       </Reveal>
 
-      {visible.length === 0 && <p className="empty-state">{t('eventEmptyState')}</p>}
+      {visible.length === 0 && <p className="empty-state"><EditableCopy k="eventEmptyState" /></p>}
 
       <AnimatePresence mode="wait">
         <m.div key={filter} className="events-results" {...resultsProps}>

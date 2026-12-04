@@ -1,7 +1,7 @@
 import { createContext, useContext, useEffect, useMemo, useState, type ReactNode } from 'react'
-import { site } from '../data/site'
+import { useContent } from '../content/ContentContext'
 import type { Lang } from '../data/types'
-import { translations, type TranslationKey } from './translations'
+import type { TranslationKey } from './translations'
 
 interface I18nValue {
   lang: Lang
@@ -19,7 +19,9 @@ function initialLanguage(): Lang {
 }
 
 export function I18nProvider({ children }: { children: ReactNode }) {
+  const { content } = useContent()
   const [lang, setLang] = useState<Lang>(initialLanguage)
+  const translations = content.translations
 
   useEffect(() => {
     const copy = translations[lang]
@@ -30,15 +32,15 @@ export function I18nProvider({ children }: { children: ReactNode }) {
     document.querySelector('meta[property="og:description"]')?.setAttribute('content', copy.ogDescription)
     document.querySelector('meta[property="og:locale"]')?.setAttribute('content', copy.ogLocale)
     window.localStorage.setItem('portfolio-language', lang)
-  }, [lang])
+  }, [lang, translations])
 
   const value = useMemo<I18nValue>(
     () => ({
       lang,
       setLang,
-      t: (key) => translations[lang][key],
+      t: (key) => translations[lang][key] ?? '',
     }),
-    [lang],
+    [lang, translations],
   )
 
   return <I18nContext.Provider value={value}>{children}</I18nContext.Provider>
@@ -51,7 +53,9 @@ export function useI18n(): I18nValue {
 }
 
 export function useSiteCopy() {
+  const { content } = useContent()
   const { lang, t } = useI18n()
+  const site = content.site
   return {
     lang,
     t,

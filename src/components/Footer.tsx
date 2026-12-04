@@ -1,9 +1,12 @@
 import { ArrowUp, Globe } from 'lucide-react'
-import { site } from '../data/site'
+import { EditableCopy } from '../admin/Editable'
+import { useContent } from '../content/ContentContext'
 import { useI18n } from '../i18n/I18nContext'
 
 export function Footer() {
   const { t } = useI18n()
+  const { content } = useContent()
+  const site = content.site
   const year = new Date().getFullYear()
 
   return (
@@ -13,8 +16,8 @@ export function Footer() {
         <span>{site.brand.split('/')[0]}<span className="brand-muted">{site.brandSuffix}</span></span>
       </a>
       <div className="footer-meta mono">
-        <span>© {year} · {t('footerMade')}</span>
-        <span>{t('footerNote')}</span>
+        <span>© {year} · <EditableCopy k="footerMade" /></span>
+        <span><EditableCopy k="footerNote" /></span>
       </div>
       <div className="footer-actions">
         <a href={site.github} target="_blank" rel="noreferrer noopener" aria-label={t('githubLabel')}><Globe size={16} aria-hidden="true" /></a>

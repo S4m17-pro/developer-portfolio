@@ -10,10 +10,9 @@ import { useIsMobile } from './components/Motion'
 import { Projects } from './components/Projects'
 import { Roles } from './components/Roles'
 import { SectionRail } from './components/SectionRail'
-import { AdminPanelSkeleton } from './components/Skeleton'
 import { useI18n } from './i18n/I18nContext'
 
-const AdminEditor = lazy(() => import('./admin/AdminEditor').then((module) => ({ default: module.AdminEditor })))
+const AdminShell = lazy(() => import('./admin/AdminShell').then((module) => ({ default: module.AdminShell })))
 const showAdmin = typeof window !== 'undefined' && new URLSearchParams(window.location.search).get('admin') === '1'
 
 export default function App() {
@@ -36,8 +35,8 @@ export default function App() {
       </main>
       <Footer />
       {showAdmin && (
-        <Suspense fallback={<AdminPanelSkeleton />}>
-          <AdminEditor />
+        <Suspense fallback={null}>
+          <AdminShell />
         </Suspense>
       )}
     </MotionConfig>

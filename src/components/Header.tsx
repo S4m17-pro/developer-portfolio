@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import { m, useScroll, useSpring } from 'framer-motion'
 import { Menu, X } from 'lucide-react'
-import { site } from '../data/site'
+import { useContent } from '../content/ContentContext'
 import { useI18n, useSiteCopy } from '../i18n/I18nContext'
 import type { TranslationKey } from '../i18n/translations'
 
@@ -44,6 +44,8 @@ function LanguageSwitch({ mobile = false }: { mobile?: boolean }) {
 
 export function Header() {
   const { t } = useI18n()
+  const { content } = useContent()
+  const site = content.site
   const { availability } = useSiteCopy()
   const [menuOpen, setMenuOpen] = useState(false)
   const { scrollYProgress } = useScroll()

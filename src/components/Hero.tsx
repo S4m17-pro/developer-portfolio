@@ -1,6 +1,7 @@
 import { ArrowUpRight } from 'lucide-react'
 import { m, useReducedMotion, type Variants } from 'framer-motion'
-import { site } from '../data/site'
+import { EditableCopy, EditableText } from '../admin/Editable'
+import { useContent } from '../content/ContentContext'
 import { mediaSrcSet, mediaUrl } from '../lib/cloudinary'
 import { useSiteCopy } from '../i18n/I18nContext'
 import { AnimatedText, fadeUp, useIsMobile } from './Motion'
@@ -15,6 +16,8 @@ const copyVariants: Variants = {
 
 export function Hero() {
   const { t, role, lang } = useSiteCopy()
+  const { content, admin, editing, update } = useContent()
+  const site = content.site
   const heroPhotoUrl = site.heroPhoto.kind === 'image' ? mediaUrl(site.heroPhoto.src) : ''
   const reduceMotion = useReducedMotion()
   const isMobile = useIsMobile()
@@ -24,27 +27,35 @@ export function Hero() {
     <section className="hero section-wrap" id="home" aria-labelledby="hero-title">
       <m.div className="hero-copy" variants={copyVariants} initial="hidden" animate="show">
         <m.p className="eyebrow" variants={fadeUp}>
-          <span className="eyebrow-line" aria-hidden="true" /><span>{t('heroEyebrow')}</span>
+          <span className="eyebrow-line" aria-hidden="true" /><EditableCopy k="heroEyebrow" />
         </m.p>
         <h1 id="hero-title">
-          <AnimatedText text={t('heroTitleA')} delay={0.08} />
-          <AnimatedText text={t('heroTitleB')} className="gradient-text" delay={0.2} />
+          <AnimatedText text={t('heroTitleA')} delay={0.08} editableKey="heroTitleA" />
+          <AnimatedText text={t('heroTitleB')} className="gradient-text" delay={0.2} editableKey="heroTitleB" />
         </h1>
-        <m.p className="hero-intro" variants={fadeUp}>{t('heroIntro')}</m.p>
+        <m.p className="hero-intro" variants={fadeUp}><EditableCopy k="heroIntro" multiline /></m.p>
         <m.div className="hero-role mono" variants={fadeUp}>
-          <Typewriter
-            key={lang}
-            words={[role, t('heroTyping2'), t('heroTyping3')]}
-            speed={isMobile ? 80 : 55}
-            pause={isMobile ? 1800 : 1300}
-          />
+          {admin && editing ? (
+            <EditableText
+              value={site.role}
+              label="Rol profesional"
+              onChange={(next) => update((draft) => { draft.site.role = next })}
+            />
+          ) : (
+            <Typewriter
+              key={lang}
+              words={[role, t('heroTyping2'), t('heroTyping3')]}
+              speed={isMobile ? 80 : 55}
+              pause={isMobile ? 1800 : 1300}
+            />
+          )}
         </m.div>
         <m.div className="hero-actions" variants={fadeUp}>
           <a className="button-primary" href="#work">{t('exploreWork')}<ArrowUpRight size={16} aria-hidden="true" /></a>
           <a className="text-link" href={site.github} target="_blank" rel="noreferrer noopener">{t('githubLabel')} <ArrowUpRight size={14} aria-hidden="true" /></a>
         </m.div>
         <m.div className="hero-meta" variants={fadeUp}>
-          <span className="mono">01 / 04</span><span className="meta-rule" aria-hidden="true" /><span className="mono">{t('heroMeta')}</span>
+          <span className="mono">01 / 04</span><span className="meta-rule" aria-hidden="true" /><EditableCopy k="heroMeta" className="mono" />
         </m.div>
       </m.div>
 

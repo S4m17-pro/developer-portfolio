@@ -40,7 +40,7 @@ El editor está oculto y solo se monta con `?admin=1`:
 
 `https://S4m17-pro.github.io/developer-portfolio/?admin=1`
 
-Guarda directamente un commit en `main` modificando `src/content/content.json`. No usa PAT: la sesión se crea con OAuth de una GitHub App. El `state` de OAuth va firmado con `SESSION_SECRET` (no depende de cookies, así funciona también desde otros dispositivos) y la sesión firmada se entrega al panel por el fragmento de la URL y se guarda en `sessionStorage`; además se deja una cookie `HttpOnly` como respaldo.
+Guarda directamente un commit en `main` modificando `src/content/content.json`. No usa PAT: la sesión se crea con OAuth de una GitHub App. El `state` de OAuth va firmado con `SESSION_SECRET` (no depende de cookies, así funciona también desde otros dispositivos) y la sesión firmada se entrega al panel por el fragmento de la URL y se guarda en `localStorage` (persiste al cerrar la pestaña o el navegador en el mismo dispositivo); además se deja una cookie `HttpOnly` como respaldo. El botón **Cerrar sesión** elimina la sesión local, borra la cookie y revoca el token de GitHub.
 
 ### 1. Crear la GitHub App
 
@@ -89,13 +89,14 @@ En producción, crea la variable de repositorio `VITE_ADMIN_WORKER_URL` con la U
 
 ### 3. Usar el editor
 
-1. Abre la URL con `?admin=1`.
-2. Pulsa **Entrar con GitHub** y autoriza la GitHub App.
-3. Edita los campos de **Perfil**, **Proyectos** o **Textos**. No hace falta tocar JSON.
-4. Pulsa **Guardar en GitHub**. Si te equivocas, usa **Descartar cambios**.
-5. El Worker valida la estructura, obtiene el SHA actual y crea el commit. GitHub Pages se actualizará en el siguiente despliegue.
+1. Abre la URL con `?admin=1` y pulsa **Entrar con GitHub** en la barra inferior.
+2. La barra de administración permite alternar **Editando / Previsualizar**, cambiar el idioma de edición, guardar, descartar, recargar y cerrar sesión.
+3. En modo edición, haz clic sobre cualquier texto visible (títulos, párrafos, etiquetas) para abrir un editor emergente con las versiones **ES/EN**. Aplica con **Ctrl/⌘ + Enter**.
+4. Usa **Panel** para abrir el cajón lateral con proyectos, eventos, liderazgo, ajustes de perfil/contacto/tecnologías y textos del sistema (SEO, navegación y estados).
+5. Pulsa **Guardar** para publicar un único commit. Si te equivocas, usa **Descartar**.
+6. El Worker valida la estructura, obtiene el SHA actual y crea el commit. GitHub Pages se actualizará en el siguiente despliegue.
 
-El endpoint `/api/session` comprueba la sesión, `/api/config` lee el JSON desde GitHub y `/api/save` valida y publica el cambio.
+El endpoint `/api/session` comprueba la sesión, `/api/config` lee el JSON desde GitHub, `/api/save` valida y publica el cambio, y `/api/logout` cierra la sesión y revoca el token.
 
 ## GitHub MCP en opencode
 

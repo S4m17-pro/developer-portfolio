@@ -1,6 +1,9 @@
 import { animate, m, useMotionValue, useMotionValueEvent, useReducedMotion } from 'framer-motion'
 import type { Variants } from 'framer-motion'
 import { useEffect, useState } from 'react'
+import { EditableCopy } from '../admin/Editable'
+import { useContent } from '../content/ContentContext'
+import type { TranslationKey } from '../i18n/translations'
 
 export function useIsMobile(): boolean {
   const [mobile, setMobile] = useState(
@@ -38,11 +41,25 @@ type AnimatedTextProps = {
   className?: string
   delay?: number
   inView?: boolean
+  editableKey?: TranslationKey
+  editableLabel?: string
 }
 
-export function AnimatedText({ text, className = '', delay = 0, inView = false }: AnimatedTextProps) {
+export function AnimatedText({
+  text,
+  className = '',
+  delay = 0,
+  inView = false,
+  editableKey,
+  editableLabel,
+}: AnimatedTextProps) {
   const reduceMotion = useReducedMotion()
+  const { admin, editing } = useContent()
   const words = text.split(' ').filter(Boolean)
+
+  if (admin && editing && editableKey) {
+    return <EditableCopy k={editableKey} className={className} label={editableLabel ?? editableKey} />
+  }
 
   if (reduceMotion) return <span className={className}>{text}</span>
 

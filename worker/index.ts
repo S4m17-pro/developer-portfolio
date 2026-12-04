@@ -111,6 +111,41 @@ function cookieString(name: string, value: string, maxAge: number, url: URL): st
   return `${name}=${encodeURIComponent(value)}; Path=/; HttpOnly; SameSite=None; Max-Age=${maxAge}${secure}`
 }
 
+function clearCookieString(name: string, url: URL): string {
+  const secure = url.protocol === 'https:' || url.hostname === 'localhost' ? '; Secure' : ''
+  return `${name}=; Path=/; HttpOnly; SameSite=None; Max-Age=0; Expires=Thu, 01 Jan 1970 00:00:00 GMT${secure}`
+}
+
+async function revokeToken(env: Env, token: string): Promise<void> {
+  const clientId = required(env, 'GITHUB_APP_CLIENT_ID')
+  const clientSecret = required(env, 'GITHUB_APP_CLIENT_SECRET')
+  try {
+    await fetch(`https://api.github.com/applications/${encodeURIComponent(clientId)}/token`, {
+      method: 'DELETE',
+      headers: {
+        'Authorization': `Basic ${btoa(`${clientId}:${clientSecret}`)}`,
+        'Accept': 'application/vnd.github+json',
+        'Content-Type': 'application/json',
+        'User-Agent': 'developer-portfolio-admin',
+        'X-GitHub-Api-Version': '2022-11-28',
+      },
+      body: JSON.stringify({ access_token: token }),
+    })
+  } catch {}
+}
+
+async function logout(request: Request, env: Env): Promise<Response> {
+  const session = await readSession(request, env)
+  if (session) await revokeToken(env, session.token)
+
+  const url = new URL(request.url)
+  const headers = corsHeaders(env)
+  headers.set('Content-Type', 'application/json; charset=utf-8')
+  headers.append('Set-Cookie', clearCookieString('admin_session', url))
+  headers.append('Set-Cookie', clearCookieString('oauth_state', url))
+  return new Response(JSON.stringify({ ok: true }), { status: 200, headers })
+}
+
 function corsHeaders(env: Env): Headers {
   const headers = new Headers()
   headers.set('Access-Control-Allow-Origin', optional(env, 'ALLOWED_ORIGIN', 'https://s4m17-pro.github.io'))
@@ -317,6 +352,10 @@ export default {
       if (request.method === 'GET' && url.pathname === '/api/session') {
         const session = await readSession(request, env)
         return json({ authenticated: Boolean(session), login: session?.login ?? null }, env)
+      }
+
+      if (request.method === 'POST' && url.pathname === '/api/logout') {
+        return await logout(request, env)
       }
 
       if (request.method === 'GET' && url.pathname === '/api/config') {

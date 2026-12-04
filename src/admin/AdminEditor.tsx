@@ -1,9 +1,8 @@
-import { useCallback, useEffect, useId, useMemo, useRef, useState } from 'react'
+import { useEffect, useId, useMemo, useRef, useState } from 'react'
 import type {
   EventKind,
   Localized,
   LocalizedList,
-  PortfolioContent,
   PortfolioEvent,
   PortfolioRole,
   Project,
@@ -11,55 +10,11 @@ import type {
   ProjectMedia,
   ProjectOrigin,
 } from '../data/types'
-import { AdminFormSkeleton } from '../components/Skeleton'
+import { useContent } from '../content/ContentContext'
 
 const workerUrl = import.meta.env.VITE_ADMIN_WORKER_URL?.replace(/\/$/, '')
-const homeUrl = import.meta.env.BASE_URL || '/'
-const sessionStorageKey = 'portfolio_admin_session'
 
-let sessionToken = ''
-
-function readSessionFromHash(): string {
-  if (typeof window === 'undefined') return ''
-  const params = new URLSearchParams(window.location.hash.replace(/^#/, ''))
-  const token = params.get('session')
-  if (!token) return ''
-  window.history.replaceState(null, '', `${window.location.pathname}${window.location.search}`)
-  return token
-}
-
-function persistSessionToken(token: string) {
-  sessionToken = token
-  try {
-    window.sessionStorage.setItem(sessionStorageKey, token)
-  } catch {}
-}
-
-function clearSessionToken() {
-  sessionToken = ''
-  try {
-    window.sessionStorage.removeItem(sessionStorageKey)
-  } catch {}
-}
-
-function loadSessionToken(): string {
-  if (typeof window === 'undefined') return ''
-  const fromHash = readSessionFromHash()
-  if (fromHash) {
-    persistSessionToken(fromHash)
-    return fromHash
-  }
-  try {
-    return window.sessionStorage.getItem(sessionStorageKey) ?? ''
-  } catch {
-    return ''
-  }
-}
-
-sessionToken = loadSessionToken()
-
-type SectionId = 'site' | 'projects' | 'events' | 'roles' | 'translations'
-type Status = { kind: 'idle' | 'loading' | 'success' | 'error'; message: string }
+type SectionId = 'projects' | 'events' | 'roles' | 'settings' | 'texts'
 
 const projectCategories: ProjectCategory[] = ['featured', 'contribution', 'academic']
 const projectOrigins: ProjectOrigin[] = [
@@ -104,15 +59,18 @@ const translationGroups: { title: string; keys: string[] }[] = [
     keys: ['documentTitle', 'documentDescription', 'ogTitle', 'ogDescription', 'ogLocale'],
   },
   {
-    title: 'Navegación e idioma',
+    title: 'Navegación y accesibilidad',
     keys: [
       'skipLink',
       'brandAria',
       'navLabel',
+      'navHome',
       'navAbout',
       'navWork',
       'navEvents',
+      'navRoles',
       'navContact',
+      'sectionNavLabel',
       'openMenu',
       'closeMenu',
       'languageLabel',
@@ -121,7 +79,7 @@ const translationGroups: { title: string; keys: string[] }[] = [
     ],
   },
   {
-    title: 'Inicio',
+    title: 'Hero',
     keys: [
       'heroEyebrow',
       'heroTitleA',
@@ -138,12 +96,14 @@ const translationGroups: { title: string; keys: string[] }[] = [
     ],
   },
   {
-    title: 'Sobre mí y tecnologías',
-    keys: ['aboutLabel', 'aboutTitleA', 'aboutTitleB', 'aboutText', 'aboutNote', 'toolboxLabel'],
-  },
-  {
-    title: 'Proyectos',
+    title: 'Sobre mí y proyectos',
     keys: [
+      'aboutLabel',
+      'aboutTitleA',
+      'aboutTitleB',
+      'aboutText',
+      'aboutNote',
+      'toolboxLabel',
       'workLabel',
       'workTitleA',
       'workTitleB',
@@ -157,16 +117,16 @@ const translationGroups: { title: string; keys: string[] }[] = [
       'otherHeading',
       'emptyState',
       'scopeLabel',
+      'noteLabel',
+      'footnote',
       'mediaPlaceholder',
       'mediaPlaceholderHint',
       'videoFallback',
       'videoLink',
-      'noteLabel',
-      'footnote',
     ],
   },
   {
-    title: 'Eventos y aprendizaje',
+    title: 'Eventos',
     keys: [
       'eventsLabel',
       'eventsTitleA',
@@ -189,7 +149,6 @@ const translationGroups: { title: string; keys: string[] }[] = [
   {
     title: 'Liderazgo',
     keys: [
-      'navRoles',
       'rolesLabel',
       'rolesTitleA',
       'rolesTitleB',
@@ -224,19 +183,15 @@ const translationGroups: { title: string; keys: string[] }[] = [
 ]
 
 const sections: { id: SectionId; label: string }[] = [
-  { id: 'site', label: 'Perfil' },
   { id: 'projects', label: 'Proyectos' },
   { id: 'events', label: 'Eventos' },
   { id: 'roles', label: 'Liderazgo' },
-  { id: 'translations', label: 'Textos' },
+  { id: 'settings', label: 'Ajustes' },
+  { id: 'texts', label: 'Sistema' },
 ]
 
 function clone<T>(value: T): T {
   return JSON.parse(JSON.stringify(value)) as T
-}
-
-function errorMessage(error: unknown): string {
-  return error instanceof Error ? error.message : 'Error inesperado'
 }
 
 function parseLines(value: string): string[] {
@@ -244,26 +199,6 @@ function parseLines(value: string): string[] {
     .split(/\r?\n|,/)
     .map((item) => item.trim())
     .filter(Boolean)
-}
-
-async function api<T>(path: string, init?: RequestInit): Promise<T> {
-  if (!workerUrl) throw new Error('Falta VITE_ADMIN_WORKER_URL')
-
-  const headers = new Headers(init?.headers)
-  if (init?.body && !headers.has('Content-Type')) headers.set('Content-Type', 'application/json')
-  if (sessionToken) headers.set('Authorization', `Bearer ${sessionToken}`)
-
-  const response = await fetch(`${workerUrl}${path}`, {
-    ...init,
-    headers,
-    credentials: 'include',
-  })
-  if (response.status === 401) {
-    clearSessionToken()
-  }
-  const payload = await response.json().catch(() => null) as { error?: string } | null
-  if (!response.ok) throw new Error(payload?.error ?? `Petición fallida (${response.status})`)
-  return payload as unknown as T
 }
 
 function createProject(): Project {
@@ -869,127 +804,61 @@ function RoleEditor({ role, index, total, onChange, onMove, onRemove }: RoleEdit
 }
 
 export function AdminEditor() {
-  const [content, setContent] = useState<PortfolioContent | null>(null)
-  const [savedContent, setSavedContent] = useState('')
-  const [section, setSection] = useState<SectionId>('site')
-  const [status, setStatus] = useState<Status>({ kind: 'loading', message: 'Conectando…' })
-  const [login, setLogin] = useState<string | null>(null)
-  const [busy, setBusy] = useState(false)
+  const { content, update, dirty, busy, status, login, needsLogin, save, discard, logout, reload, setDrawerOpen } = useContent()
+  const [section, setSection] = useState<SectionId>('projects')
   const [translationQuery, setTranslationQuery] = useState('')
-
-  const dirty = content !== null && JSON.stringify(content) !== savedContent
-
-  function mutate(change: (draft: PortfolioContent) => void) {
-    setContent((previous) => {
-      if (!previous) return previous
-      const draft = clone(previous)
-      change(draft)
-      return draft
-    })
-  }
-
-  const load = useCallback(async () => {
-    if (!workerUrl) {
-      setStatus({ kind: 'error', message: 'Configura VITE_ADMIN_WORKER_URL para usar el editor.' })
-      return
-    }
-
-    setStatus({ kind: 'loading', message: 'Comprobando sesión…' })
-    try {
-      const session = await api<{ authenticated: boolean; login: string | null }>('/api/session')
-      if (!session.authenticated) {
-        clearSessionToken()
-        setStatus({ kind: 'error', message: 'Inicia sesión con GitHub para editar el contenido.' })
-        return
-      }
-
-      const next = await api<PortfolioContent>('/api/config')
-      setContent(next)
-      setSavedContent(JSON.stringify(next))
-      setLogin(session.login)
-      setStatus({ kind: 'success', message: `Sesión activa como ${session.login ?? 'GitHub'}.` })
-    } catch (error) {
-      setStatus({ kind: 'error', message: errorMessage(error) })
-    }
-  }, [])
-
-  useEffect(() => {
-    void load()
-  }, [load])
-
-  function reload() {
-    if (dirty && !window.confirm('Tienes cambios sin publicar. ¿Descartarlos y recargar?')) return
-    void load()
-  }
-
-  function discard() {
-    setContent(JSON.parse(savedContent) as PortfolioContent)
-    setStatus({ kind: 'idle', message: 'Cambios descartados.' })
-  }
-
-  async function handleSave() {
-    if (!content || busy) return
-    setBusy(true)
-    try {
-      const result = await api<{ ok: boolean; commit: string }>('/api/save', {
-        method: 'POST',
-        body: JSON.stringify(content),
-      })
-      setSavedContent(JSON.stringify(content))
-      setStatus({
-        kind: 'success',
-        message: `Cambios publicados${result.commit ? ` · ${result.commit.slice(0, 7)}` : ''}.`,
-      })
-    } catch (error) {
-      setStatus({ kind: 'error', message: errorMessage(error) })
-    } finally {
-      setBusy(false)
-    }
-  }
+  const { translations, site } = content
 
   const visibleTranslationKeys = useMemo(() => {
-    if (!content) return [] as string[]
     const query = translationQuery.trim().toLowerCase()
-    const keys = Object.keys(content.translations.es)
+    const keys = Object.keys(translations.es)
     if (!query) return keys
     return keys.filter((key) => {
-      const es = content.translations.es[key] ?? ''
-      const en = content.translations.en[key] ?? ''
+      const es = translations.es[key] ?? ''
+      const en = translations.en[key] ?? ''
       return key.toLowerCase().includes(query) || es.toLowerCase().includes(query) || en.toLowerCase().includes(query)
     })
-  }, [content, translationQuery])
+  }, [translations, translationQuery])
 
   return (
-    <aside className="admin-panel" aria-label="Editor de contenido">
+    <aside className="admin-panel admin-drawer" aria-label="Panel avanzado de contenido">
       <div className="admin-head">
         <div>
-          <p className="admin-kicker mono">ADMIN · CONTENIDO</p>
-          <h2>Editor del portafolio</h2>
+          <p className="admin-kicker mono">ADMIN · AVANZADO</p>
+          <h2>Estructura y colecciones</h2>
         </div>
-        <a className="admin-close" href={homeUrl} aria-label="Cerrar editor">×</a>
+        <button
+          type="button"
+          className="admin-close"
+          aria-label="Cerrar panel avanzado"
+          onClick={() => setDrawerOpen(false)}
+        >
+          ×
+        </button>
       </div>
 
       <p className={`admin-status ${status.kind}`} role="status" aria-live="polite">
         {status.message}
       </p>
 
-      {!content ? (
-        status.kind === 'loading' ? (
-          <AdminFormSkeleton />
-        ) : (
-          <div className="admin-empty">
-            <p>El editor usa OAuth de GitHub. Solo la cuenta autorizada puede guardar cambios en <code>main</code>.</p>
-            {workerUrl && <a className="admin-button" href={`${workerUrl}/auth`}>Entrar con GitHub</a>}
-          </div>
-        )
+      {needsLogin || !login ? (
+        <div className="admin-empty">
+          <p>El editor usa OAuth de GitHub. Solo la cuenta autorizada puede guardar cambios en <code>main</code>.</p>
+          {workerUrl && status.kind !== 'loading' && (
+            <a className="admin-button" href={`${workerUrl}/auth`}>Entrar con GitHub</a>
+          )}
+        </div>
       ) : (
         <>
           <div className="admin-meta mono">
-            <span>SESIÓN: {login ?? 'GitHub'}</span>
-            <button type="button" onClick={reload}>Recargar</button>
+            <span>SESIÓN: {login}</span>
+            <div className="admin-meta-actions">
+              <button type="button" onClick={() => void reload()}>Recargar</button>
+              <button type="button" onClick={() => void logout()}>Cerrar sesión</button>
+            </div>
           </div>
 
-          <nav className="admin-tabs" aria-label="Secciones del contenido">
+          <nav className="admin-tabs" aria-label="Secciones del editor avanzado">
             {sections.map((item) => (
               <button
                 key={item.id}
@@ -1006,126 +875,10 @@ export function AdminEditor() {
           {dirty && <p className="admin-dirty">Tienes cambios sin publicar.</p>}
 
           <div className="admin-body">
-            {section === 'site' && (
-              <>
-                <SectionCard title="Identidad">
-                  <div className="admin-grid-2">
-                    <Field label="Marca" value={content.site.brand} onChange={(brand) => mutate((draft) => { draft.site.brand = brand })} />
-                    <Field label="Símbolo" value={content.site.brandMark} onChange={(brandMark) => mutate((draft) => { draft.site.brandMark = brandMark })} />
-                    <Field label="Sufijo" value={content.site.brandSuffix} onChange={(brandSuffix) => mutate((draft) => { draft.site.brandSuffix = brandSuffix })} />
-                    <Field label="Nombre visible" value={content.site.displayName} onChange={(displayName) => mutate((draft) => { draft.site.displayName = displayName })} />
-                  </div>
-                  <LocalizedField label="Rol" value={content.site.role} onChange={(role) => mutate((draft) => { draft.site.role = role })} />
-                  <Field
-                    label="GitHub"
-                    value={content.site.github}
-                    placeholder="https://github.com/tu-usuario"
-                    onChange={(github) => mutate((draft) => { draft.site.github = github })}
-                  />
-                  <label className="admin-check">
-                    <input
-                      type="checkbox"
-                      checked={content.site.availability !== null}
-                      onChange={(event) => mutate((draft) => {
-                        draft.site.availability = event.target.checked ? { es: '', en: '' } : null
-                      })}
-                    />
-                    Mostrar estado de disponibilidad
-                  </label>
-                  {content.site.availability && (
-                    <LocalizedField
-                      label="Texto de disponibilidad"
-                      value={content.site.availability}
-                      onChange={(availability) => mutate((draft) => { draft.site.availability = availability })}
-                    />
-                  )}
-                </SectionCard>
-
-                <SectionCard title="Foto del hero">
-                  <p className="admin-note">Pega una URL pública de tu foto. Mientras esté vacía se ve el espacio reservado.</p>
-                  <SelectField
-                    label="Tipo"
-                    value={content.site.heroPhoto.kind}
-                    options={heroPhotoKinds}
-                    format={(value) => value === 'placeholder' ? 'Sin foto todavía' : 'Imagen'}
-                    onChange={(kind) => mutate((draft) => { draft.site.heroPhoto.kind = kind })}
-                  />
-                  {content.site.heroPhoto.kind === 'image' && (
-                    <Field
-                      label="URL de la foto"
-                      value={content.site.heroPhoto.src ?? ''}
-                      placeholder="URL pública de la imagen"
-                      onChange={(src) => mutate((draft) => { draft.site.heroPhoto.src = src })}
-                    />
-                  )}
-                  <LocalizedField
-                    label="Texto alternativo"
-                    value={content.site.heroPhoto.alt}
-                    multiline
-                    onChange={(alt) => mutate((draft) => { draft.site.heroPhoto.alt = alt })}
-                  />
-                </SectionCard>
-
-                <SectionCard title="Contacto">
-                  <div className="admin-grid-2">
-                    <Field label="Correo" value={content.site.contact.email} onChange={(email) => mutate((draft) => { draft.site.contact.email = email })} />
-                    <Field label="LinkedIn" value={content.site.contact.linkedin} onChange={(linkedin) => mutate((draft) => { draft.site.contact.linkedin = linkedin })} />
-                    <Field label="CV" value={content.site.contact.cv} onChange={(cv) => mutate((draft) => { draft.site.contact.cv = cv })} />
-                    <Field label="Ubicación" value={content.site.contact.location} onChange={(location) => mutate((draft) => { draft.site.contact.location = location })} />
-                  </div>
-                  <p className="admin-note">Estos datos se dejaron vacíos a propósito. Se publicarán solo cuando los rellenes.</p>
-                </SectionCard>
-
-                <SectionCard title="Cloudinary">
-                  <Field
-                    label="Nombre de la nube"
-                    value={content.site.cloudinary.cloudName}
-                    placeholder="solo el nombre público"
-                    hint="No pegues API secrets ni claves privadas aquí."
-                    onChange={(cloudName) => mutate((draft) => { draft.site.cloudinary.cloudName = cloudName })}
-                  />
-                </SectionCard>
-
-                <SectionCard title="Tecnologías">
-                  {content.site.technologyGroups.map((group, groupIndex) => (
-                    <div className="admin-nested" key={groupIndex}>
-                      <LocalizedField
-                        label="Nombre del grupo"
-                        value={group.label}
-                        onChange={(label) => mutate((draft) => { draft.site.technologyGroups[groupIndex].label = label })}
-                      />
-                      <LinesField
-                        label="Tecnologías"
-                        items={group.items}
-                        hint="Una por línea."
-                        onChange={(items) => mutate((draft) => { draft.site.technologyGroups[groupIndex].items = items })}
-                      />
-                      <button
-                        type="button"
-                        className="admin-danger"
-                        onClick={() => mutate((draft) => { draft.site.technologyGroups.splice(groupIndex, 1) })}
-                      >
-                        Quitar grupo
-                      </button>
-                    </div>
-                  ))}
-                  <button
-                    type="button"
-                    className="admin-secondary"
-                    onClick={() => mutate((draft) => {
-                      draft.site.technologyGroups.push({ label: { es: '', en: '' }, items: [] })
-                    })}
-                  >
-                    + Añadir grupo
-                  </button>
-                </SectionCard>
-              </>
-            )}
-
             {section === 'projects' && (
               <>
                 <div className="admin-row admin-row-tools">
-                  <button type="button" className="admin-secondary" onClick={() => mutate((draft) => { draft.projects.push(createProject()) })}>
+                  <button type="button" className="admin-secondary" onClick={() => update((draft) => { draft.projects.push(createProject()) })}>
                     + Añadir proyecto
                   </button>
                 </div>
@@ -1135,14 +888,14 @@ export function AdminEditor() {
                     project={project}
                     index={index}
                     total={content.projects.length}
-                    onChange={(next) => mutate((draft) => { draft.projects[index] = next })}
-                    onMove={(delta) => mutate((draft) => {
+                    onChange={(next) => update((draft) => { draft.projects[index] = next })}
+                    onMove={(delta) => update((draft) => {
                       const target = index + delta
                       if (target < 0 || target >= draft.projects.length) return
                       const [moved] = draft.projects.splice(index, 1)
                       if (moved) draft.projects.splice(target, 0, moved)
                     })}
-                    onRemove={() => mutate((draft) => { draft.projects.splice(index, 1) })}
+                    onRemove={() => update((draft) => { draft.projects.splice(index, 1) })}
                   />
                 ))}
                 {content.projects.length === 0 && <p className="admin-note">No hay proyectos. Añade el primero.</p>}
@@ -1152,7 +905,7 @@ export function AdminEditor() {
             {section === 'events' && (
               <>
                 <div className="admin-row admin-row-tools">
-                  <button type="button" className="admin-secondary" onClick={() => mutate((draft) => { draft.events.push(createEvent()) })}>
+                  <button type="button" className="admin-secondary" onClick={() => update((draft) => { draft.events.push(createEvent()) })}>
                     + Añadir evento
                   </button>
                 </div>
@@ -1162,14 +915,14 @@ export function AdminEditor() {
                     event={event}
                     index={index}
                     total={content.events.length}
-                    onChange={(next) => mutate((draft) => { draft.events[index] = next })}
-                    onMove={(delta) => mutate((draft) => {
+                    onChange={(next) => update((draft) => { draft.events[index] = next })}
+                    onMove={(delta) => update((draft) => {
                       const target = index + delta
                       if (target < 0 || target >= draft.events.length) return
                       const [moved] = draft.events.splice(index, 1)
                       if (moved) draft.events.splice(target, 0, moved)
                     })}
-                    onRemove={() => mutate((draft) => { draft.events.splice(index, 1) })}
+                    onRemove={() => update((draft) => { draft.events.splice(index, 1) })}
                   />
                 ))}
                 {content.events.length === 0 && <p className="admin-note">No hay eventos. Añade el primero.</p>}
@@ -1179,7 +932,7 @@ export function AdminEditor() {
             {section === 'roles' && (
               <>
                 <div className="admin-row admin-row-tools">
-                  <button type="button" className="admin-secondary" onClick={() => mutate((draft) => { draft.roles.push(createRole()) })}>
+                  <button type="button" className="admin-secondary" onClick={() => update((draft) => { draft.roles.push(createRole()) })}>
                     + Añadir rol
                   </button>
                 </div>
@@ -1189,21 +942,157 @@ export function AdminEditor() {
                     role={role}
                     index={index}
                     total={content.roles.length}
-                    onChange={(next) => mutate((draft) => { draft.roles[index] = next })}
-                    onMove={(delta) => mutate((draft) => {
+                    onChange={(next) => update((draft) => { draft.roles[index] = next })}
+                    onMove={(delta) => update((draft) => {
                       const target = index + delta
                       if (target < 0 || target >= draft.roles.length) return
                       const [moved] = draft.roles.splice(index, 1)
                       if (moved) draft.roles.splice(target, 0, moved)
                     })}
-                    onRemove={() => mutate((draft) => { draft.roles.splice(index, 1) })}
+                    onRemove={() => update((draft) => { draft.roles.splice(index, 1) })}
                   />
                 ))}
                 {content.roles.length === 0 && <p className="admin-note">No hay roles. Añade el primero.</p>}
               </>
             )}
 
-            {section === 'translations' && (
+            {section === 'settings' && (
+              <>
+                <SectionCard title="Conexiones y símbolos">
+                  <Field
+                    label="GitHub"
+                    value={site.github}
+                    placeholder="https://github.com/tu-usuario"
+                    onChange={(github) => update((draft) => { draft.site.github = github })}
+                  />
+                  <Field
+                    label="Nombre de la nube de Cloudinary"
+                    value={site.cloudinary.cloudName}
+                    placeholder="solo el nombre público"
+                    hint="No pegues API secrets ni claves privadas aquí."
+                    onChange={(cloudName) => update((draft) => { draft.site.cloudinary.cloudName = cloudName })}
+                  />
+                  <div className="admin-grid-2">
+                    <Field label="Símbolo" value={site.brandMark} onChange={(brandMark) => update((draft) => { draft.site.brandMark = brandMark })} />
+                    <Field label="Nombre visible" value={site.displayName} onChange={(displayName) => update((draft) => { draft.site.displayName = displayName })} />
+                  </div>
+                </SectionCard>
+
+                <SectionCard title="Perfil y contacto">
+                  <LocalizedField
+                    label="Rol profesional"
+                    value={site.role}
+                    onChange={(role) => update((draft) => { draft.site.role = role })}
+                  />
+                  <Field
+                    label="Correo electrónico"
+                    value={site.contact.email}
+                    placeholder="nombre@correo.com"
+                    onChange={(email) => update((draft) => { draft.site.contact.email = email })}
+                  />
+                  <Field
+                    label="LinkedIn"
+                    value={site.contact.linkedin}
+                    placeholder="https://www.linkedin.com/in/..."
+                    onChange={(linkedin) => update((draft) => { draft.site.contact.linkedin = linkedin })}
+                  />
+                  <Field
+                    label="Hoja de vida (CV)"
+                    value={site.contact.cv}
+                    placeholder="URL pública del CV"
+                    onChange={(cv) => update((draft) => { draft.site.contact.cv = cv })}
+                  />
+                  <Field
+                    label="Ubicación"
+                    value={site.contact.location}
+                    onChange={(location) => update((draft) => { draft.site.contact.location = location })}
+                  />
+                  <div className="admin-grid-2">
+                    <Field label="Marca" value={site.brand} onChange={(brand) => update((draft) => { draft.site.brand = brand })} />
+                    <Field label="Sufijo de marca" value={site.brandSuffix} onChange={(brandSuffix) => update((draft) => { draft.site.brandSuffix = brandSuffix })} />
+                  </div>
+                </SectionCard>
+
+                <SectionCard title="Tecnologías">
+                  {site.technologyGroups.map((group, index) => (
+                    <div className="admin-nested" key={`${group.label.en}-${index}`}>
+                      <LocalizedField
+                        label={`Grupo ${index + 1}`}
+                        value={group.label}
+                        onChange={(label) => update((draft) => { draft.site.technologyGroups[index].label = label })}
+                      />
+                      <LinesField
+                        label="Elementos"
+                        items={group.items}
+                        onChange={(items) => update((draft) => { draft.site.technologyGroups[index].items = items })}
+                      />
+                      <button
+                        type="button"
+                        className="admin-danger"
+                        onClick={() => update((draft) => { draft.site.technologyGroups.splice(index, 1) })}
+                      >
+                        Quitar grupo
+                      </button>
+                    </div>
+                  ))}
+                  <button
+                    type="button"
+                    className="admin-secondary"
+                    onClick={() => update((draft) => {
+                      draft.site.technologyGroups.push({ label: { es: '', en: '' }, items: [] })
+                    })}
+                  >
+                    + Añadir grupo
+                  </button>
+                </SectionCard>
+
+                <SectionCard title="Disponibilidad">
+                  <label className="admin-check">
+                    <input
+                      type="checkbox"
+                      checked={site.availability !== null}
+                      onChange={(event) => update((draft) => {
+                        draft.site.availability = event.target.checked ? { es: '', en: '' } : null
+                      })}
+                    />
+                    Mostrar estado de disponibilidad
+                  </label>
+                  {site.availability && (
+                    <LocalizedField
+                      label="Texto de disponibilidad"
+                      value={site.availability}
+                      onChange={(availability) => update((draft) => { draft.site.availability = availability })}
+                    />
+                  )}
+                </SectionCard>
+
+                <SectionCard title="Foto del hero">
+                  <SelectField
+                    label="Tipo"
+                    value={site.heroPhoto.kind}
+                    options={heroPhotoKinds}
+                    format={(value) => value === 'placeholder' ? 'Sin foto todavía' : 'Imagen'}
+                    onChange={(kind) => update((draft) => { draft.site.heroPhoto.kind = kind })}
+                  />
+                  {site.heroPhoto.kind === 'image' && (
+                    <Field
+                      label="URL de la foto"
+                      value={site.heroPhoto.src ?? ''}
+                      placeholder="URL pública de la imagen"
+                      onChange={(src) => update((draft) => { draft.site.heroPhoto.src = src })}
+                    />
+                  )}
+                  <LocalizedField
+                    label="Texto alternativo"
+                    value={site.heroPhoto.alt}
+                    multiline
+                    onChange={(alt) => update((draft) => { draft.site.heroPhoto.alt = alt })}
+                  />
+                </SectionCard>
+              </>
+            )}
+
+            {section === 'texts' && (
               <>
                 <Field
                   label="Buscar texto"
@@ -1212,7 +1101,7 @@ export function AdminEditor() {
                   onChange={setTranslationQuery}
                 />
                 <p className="admin-note">
-                  Edita el texto en español y su traducción. Las claves se mantienen igual para que el sitio no se rompa.
+                  Aquí viven los textos que no se ven en la página (SEO, accesibilidad y estados). El copy visible se edita haciendo clic sobre él.
                 </p>
                 {translationGroups.map((group) => {
                   const keys = group.keys.filter((key) => visibleTranslationKeys.includes(key))
@@ -1230,18 +1119,18 @@ export function AdminEditor() {
                             <div className="admin-grid-2">
                               <Field
                                 label="Español"
-                                value={content.translations.es[key] ?? ''}
+                                value={translations.es[key] ?? ''}
                                 multiline
-                                onChange={(value) => mutate((draft) => {
-                                  draft.translations.es[key as keyof typeof draft.translations.es] = value
+                                onChange={(value) => update((draft) => {
+                                  draft.translations.es[key] = value
                                 })}
                               />
                               <Field
                                 label="English"
-                                value={content.translations.en[key] ?? ''}
+                                value={translations.en[key] ?? ''}
                                 multiline
-                                onChange={(value) => mutate((draft) => {
-                                  draft.translations.en[key as keyof typeof draft.translations.en] = value
+                                onChange={(value) => update((draft) => {
+                                  draft.translations.en[key] = value
                                 })}
                               />
                             </div>
@@ -1251,9 +1140,6 @@ export function AdminEditor() {
                     </details>
                   )
                 })}
-                {visibleTranslationKeys.length === 0 && (
-                  <p className="admin-note">No hay textos que coincidan con la búsqueda.</p>
-                )}
               </>
             )}
           </div>
@@ -1262,14 +1148,13 @@ export function AdminEditor() {
             <button type="button" className="admin-secondary" disabled={!dirty || busy} onClick={discard}>
               Descartar cambios
             </button>
-            <button type="button" className="admin-button" disabled={!dirty || busy} onClick={() => void handleSave()}>
+            <button type="button" className="admin-button" disabled={!dirty || busy} onClick={() => void save()}>
               {busy ? 'Publicando…' : 'Guardar en GitHub'}
             </button>
           </div>
-          <p className="admin-hint">Los cambios se publican como un commit directo en <code>main</code>. GitHub Pages se actualiza justo después.</p>
+          <p className="admin-hint">Los cambios se publican como un commit directo en <code>main</code>.</p>
         </>
       )}
     </aside>
   )
 }
-
